@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anzar Shah portfolio
 
-## Getting Started
+Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000).
+Use `npm run lint` and `npm run build` to check changes.
 
-First, run the development server:
+## Where to edit
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Location | Purpose |
+| --- | --- |
+| `app/page.tsx` | Homepage frame and section order |
+| `app/_portfolio/sections/` | Hero, projects, about, experience, skills and contact |
+| `app/_portfolio/mobile/` | Mobile layout and glass menu, gesture handling, gallery position and section transitions |
+| `app/_data/profile.ts` | Contact address, social URLs and skills |
+| `app/_data/projects.ts` | Project descriptions, technologies, capabilities and interactive examples |
+| `app/projects/[slug]/` | Shared detail page, loading state, walkthrough and scoped styles |
+| `app/_components/` | Shared icons, social links and technology tags |
+| `app/globals.css` | Color variables, typography and reduced motion |
+| `public/images/` | Local project illustrations, About image and monogram |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Projects
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Each project ID supplies the URL segment under `/projects/` and the illustration filename in `public/images/`. The array order determines the sequence of the cards and the next-project links. Workflow records are illustrative examples.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Interaction checks
 
-## Learn More
+On a phone, swipe up through Projects and Tech Stack. Each gesture should advance a single card with the section heading stationary. The gesture after the final card should reveal the next section. Swipe down to reverse, or drag sideways to change cards directly.
 
-To learn more about Next.js, take a look at the following resources:
+Open a project, try each workflow step and use All projects to return to the matching card. On desktop, check the project grid and floating navigation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form opens a draft in the visitor’s email app. The CV is served from `public/Anzar-Shah-CV.pdf`.

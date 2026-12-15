@@ -1,0 +1,111 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { setupMobileScroll } from "./mobile/scroll";
+
+const sections = [
+  ["home", "Home"],
+  ["projects", "Projects"],
+  ["about", "About"],
+  ["experience", "Experience"],
+  ["skills", "Tech Stack"],
+  ["contact", "Contact"],
+];
+
+export function Navigation({ children }: { children: ReactNode }) {
+  const [active, setActive] = useState("home");
+  const menu = useRef<HTMLElement>(null);
+  const mobileScroll = useRef<ReturnType<typeof setupMobileScroll> | null>(
+    null,
+  );
+
+  useEffect(() => {
+    const stage = document.querySelector<HTMLElement>(".frame > main")!;
+    const targets = sections.map(([id]) => document.getElementById(id)!);
+    const phone = matchMedia("(width < 768px)");
+    const configure = () => {
+      mobileScroll.current?.dispose();
+      mobileScroll.current = phone.matches
+        ? setupMobileScroll(stage, targets, setActive)
+        : null;
+    };
+    configure();
+
+    const initial = targets.find((target) => "#" + target.id === location.hash);
+    if (phone.matches && initial) {
+      stage.scrollTo({ top: initial.offsetTop, behavior: "instant" });
+    }
+    phone.addEventListener("change", configure);
+    const update = () => {
+      if (phone.matches) return;
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActive("contact");
+        return;
+      }
+      let id = "home";
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top > window.innerHeight * 0.45)
+          break;
+        id = target.id;
+      }
+      setActive(id);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      mobileScroll.current?.dispose();
+      mobileScroll.current = null;
+      phone.removeEventListener("change", configure);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  function links(mobile: boolean) {
+    const current =
+      !mobile && ["experience", "skills"].includes(active) ? "about" : active;
+    return sections.map(([id, label]) => {
+      if (!mobile && ["experience", "skills"].includes(id)) return null;
+      return (
+        <a
+          key={id}
+          href={`#${id}`}
+          aria-current={id === current ? "location" : undefined}
+          onClick={(event) => {
+            if (!mobile || event.ctrlKey || event.metaKey || event.shiftKey)
+              return;
+            event.preventDefault();
+            menu.current?.hidePopover();
+            void mobileScroll.current?.jumpTo(document.getElementById(id)!);
+          }}
+        >
+          {label}
+        </a>
+      );
+    });
+  }
+
+  return (
+    <>
+      <nav className="dock" aria-label="Primary sections">
+        {links(false)}
+      </nav>
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-label="Toggle navigation menu"
+        popoverTarget="menu"
+      >
+        <span className="menu-glyph" aria-hidden="true" />
+      </button>
+      <nav id="menu" ref={menu} popover="auto" aria-label="Mobile sections">
+        {links(true)}
+        {children}
+      </nav>
+    </>
+  );
+}

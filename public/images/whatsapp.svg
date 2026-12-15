@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial,sans-serif" fill="#edf9f6">
+ <defs>
+  <linearGradient id="back" x2=".8" y2="1"><stop stop-color="#1c494b"/><stop offset="1" stop-color="#111622"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#cdfbec" opacity=".25"/></pattern>
+ </defs>
+ <rect width="800" height="600" fill="url(#back)"/><rect width="800" height="600" fill="url(#grid)"/>
+ <g fill="none" stroke="#51d5b2" opacity=".36"><circle cx="395" cy="300" r="210"/><circle cx="395" cy="300" r="265"/><circle cx="395" cy="300" r="320"/></g>
+ <rect x="107" y="124" width="485" height="354" rx="24" fill="#13212b" stroke="#688b8c"/>
+ <path d="M108 205H591" stroke="#334954"/>
+ <circle cx="158" cy="164" r="26" fill="#49d995"/>
+ <path d="M148 176l2-7a12 12 0 1 1 5 5z" fill="none" stroke="#0b433e" stroke-width="2.5"/>
+ <path d="M154 158q0 9 10 11" fill="none" stroke="#0b433e" stroke-width="4" stroke-linecap="round"/>
+ <text x="200" y="161" font-weight="bold" font-size="21">Business messages</text><text x="200" y="184" font-size="15" fill="#71dfbb">Connected</text>
+ <path d="M526 165h34" stroke-width="6" stroke-dasharray="6" stroke="#8db5ac"/>
+ <rect x="136" y="232" width="261" height="50" rx="14" fill="#263845"/>
+ <text x="155" y="263" font-size="18">Can I track my order?</text>
+ <rect x="238" y="301" width="326" height="78" rx="14" fill="#10594e"/>
+ <text x="256" y="332" font-size="18">Your order is on its way.</text><text x="256" y="359" font-size="16" fill="#97eed6">View delivery details →</text>
+ <rect x="136" y="407" width="428" height="46" rx="23" fill="#23353f"/>
+ <text x="161" y="436" fill="#91a9ae">Message</text>
+ <g transform="translate(444 206)"><rect width="275" height="87" rx="16" fill="#294d51" stroke="#6fb3a2"/><circle cx="44" cy="43" r="23" fill="#76e2ae"/><path d="m33 43 8 8 14-16" fill="none" stroke-width="4" stroke="#213e42"/><text x="84" y="40" font-weight="bold" font-size="18">Webhook</text><text x="84" y="62" fill="#a5e5d1">200 OK</text></g>
+ <g transform="translate(466 368)"><rect width="220" height="67" rx="16" fill="#263f48" stroke="#6fb3a2"/><path d="m24 33 8 8 16-17m-6 15 3 3 17-18" stroke="#6ed9ec" stroke-width="3" fill="none"/><text x="80" y="40" font-size="18">Delivered</text></g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial,sans-serif" fill="#f1f0fb">
+ <defs>
+  <linearGradient id="back" x2="1" y2="1"><stop stop-color="#605799"/><stop offset="1" stop-color="#25223b"/></linearGradient>
+  <linearGradient id="area" x2="0" y2="1"><stop stop-color="#ae9bff" stop-opacity=".55"/><stop offset="1" stop-color="#ae9bff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <rect width="800" height="600" fill="url(#back)"/>
+ <rect x="47" y="105" width="706" height="413" rx="18" fill="#181723" stroke="#a298d1"/>
+ <path d="M96 106V517" stroke="#333143"/>
+ <g fill="none" stroke="#b3accf" stroke-width="3"><path d="m60 140 12-8 12 8-12 8zm0 7 12 8 12-8" stroke="#c4b4ff"/><rect x="61" y="235" width="20" height="16" rx="3"/><circle cx="71" cy="286" r="9"/><path d="M61 337v-9m10 9v-23m10 23v-16"/></g>
+ <rect x="55" y="179" width="33" height="33" rx="8" fill="#8876e8"/>
+ <path d="M64 192h15m-15 7h15" stroke="white" stroke-width="4" stroke-dasharray="6,3"/>
+ <text x="122" y="154" font-size="24" font-weight="bold">Business overview</text>
+ <rect x="572" y="133" width="118" height="29" rx="9" fill="#302d44"/><text x="589" y="153" font-size="14">This quarter ⌄</text><circle cx="717" cy="147" r="14" fill="#b2a1ff"/>
+ <g fill="#232230" stroke="#38364b"><rect x="122" y="185" width="189" height="87" rx="12"/><rect x="329" y="185" width="189" height="87" rx="12"/><rect x="536" y="185" width="189" height="87" rx="12"/><rect x="122" y="291" width="396" height="201" rx="12"/><rect x="536" y="291" width="189" height="201" rx="12"/></g>
+ <g font-size="15" fill="#bdbacf"><text x="141" y="213">Total revenue</text><text x="348" y="213">New customers</text><text x="555" y="213">Orders</text></g>
+ <g font-size="24" font-weight="bold"><text x="141" y="251">$84,250</text><text x="348" y="251">1,264</text><text x="555" y="251">3,420</text></g>
+ <path stroke="#6adabb" fill="none" stroke-width="3" d="m245 247 10-9 10 4 17-16 10 1m157 20 10-12 10 5 18-8 12-10m157 25 10-7 13 1 10-15 13 4"/>
+ <text x="141" y="324">Revenue</text><text x="555" y="324">Sales pipeline</text>
+ <path d="M144 352H496M144 386H496M144 420H496M144 454H496" stroke="#403c51" stroke-dasharray="4 4"/>
+ <path id="trend" d="M144 444Q180 443 200 418T250 411T310 384T377 386T445 366T496 341" stroke="#b7a3ff" fill="none" stroke-width="4"/>
+ <path d="M144 444Q180 443 200 418T250 411T310 384T377 386T445 366T496 341V465H144Z" fill="url(#area)"/>
+ <g fill="none" stroke-width="19" transform="rotate(-90 631 403)"><circle cx="631" cy="403" r="53" stroke="#474056"/><circle cx="631" cy="403" r="53" stroke="#7eccc8" stroke-dasharray="249 340"/><circle cx="631" cy="403" r="53" stroke="#b4a3fd" stroke-dasharray="168 340"/></g>
+ <text x="631" y="410" text-anchor="middle" font-weight="bold" font-size="22">51%</text>
+</svg>

@@ -1,26 +1,42 @@
-@import "tailwindcss";
+@import "tailwindcss/preflight";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --canvas: #0d0d0f;
+  --card: #242428;
+  --raised: #323238;
+  --line: #3a3a44;
+  --text: #f2f0f7;
+  --muted: #c9c4d5;
+  --dim: #928e9f;
+  --primary: #c8bfff;
+  --accent: var(--primary);
+  --cream: #ece9c5;
+  --split: linear-gradient(to right, #1a182b 50%, #1b1b1d 50%);
+  --display: var(--blinker), sans-serif;
+  --code: var(--lekton), monospace;
+  --ease: cubic-bezier(.2,0,0,1);
+  background: var(--canvas);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, main, .track { scroll-behavior: smooth; }
+body { padding: 24px; color: var(--muted); font-size: 15px; line-height: 24px; -webkit-font-smoothing: antialiased; }
+::selection { color: #100048; background: #907ffc; }
+button, a { cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button, nav, h1, h2, h3, h4, .label, .tags, .pill, .role, .intro { font-family: var(--display); font-weight: 600; }
+h1, h2, h3, h4 { color: var(--text); }
+h1 { font-size: 72px; line-height: 76px; letter-spacing: -1.5px; font-weight: 700; }
+h2 { font-size: 56px; line-height: 62px; letter-spacing: -1px; font-weight: 700; }
+.experience > h2, .skills h2 { font: 600 40px/46px var(--display); letter-spacing: -.5px; }
+h3 { font-size: 22px; line-height: 28px; letter-spacing: .25px; }
+h4, .skills-grid h3, .contact-info h3 { font-size: 18px; line-height: 24px; letter-spacing: .25px; }
+.label, .tags, .role, form label, .profile-links a { font: 600 12px/16px var(--display); letter-spacing: .8px; }
+.mono { font: 400 11px/16px var(--code); letter-spacing: .8px; }
+.lead, .summary { font-size: 17px; line-height: 28px; }
+p { text-wrap: pretty; }
+img { object-fit: cover; }
+@media (prefers-reduced-motion:reduce) {
+  html, main, .track { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
