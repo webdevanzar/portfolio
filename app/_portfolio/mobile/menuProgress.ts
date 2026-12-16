@@ -1,10 +1,15 @@
+import type { createGallery } from "./gallery";
+
 /** One turn per viewport or card. Track actual travel, including cancelled swipes. */
 export function bindMenuProgress(
   stage: HTMLElement,
   button: HTMLButtonElement,
   motion: MediaQueryList,
   signal: AbortSignal,
+  viewport: () => number,
+  scenes: { gallery: ReturnType<typeof createGallery> | null }[],
 ) {
+  const ring = button.querySelector<SVGCircleElement>(".menu-progress circle:last-child")!;
   let source: HTMLElement | null = null;
   let origin = 0;
   let timer = 0;
@@ -21,16 +26,16 @@ export function bindMenuProgress(
     if (!touching) timer = window.setTimeout(hide, 240);
   }
 
-  function watch(element: HTMLElement, horizontal: boolean) {
+  function watch(element: HTMLElement, gallery?: ReturnType<typeof createGallery>) {
+    const horizontal = !!gallery;
     const position = () => horizontal ? element.scrollLeft : element.scrollTop;
     let last = position();
     function update() {
       const offset = position();
       const previous = last;
       last = offset;
-      const unit = horizontal
-        ? (element.scrollWidth - element.clientWidth) / (element.childElementCount - 1)
-        : stage.clientHeight;
+      // Reuse dimensions kept current by the scene ResizeObserver.
+      const unit = gallery ? gallery.width : viewport();
       const delta = offset - previous;
       // Ignore instant route restoration and offscreen gallery resets.
       if (!motion.matches || !unit || !delta || Math.abs(delta) >= unit * .95) return;
@@ -41,17 +46,20 @@ export function bindMenuProgress(
         origin = previous;
       }
       const progress = Math.min(1, Math.abs(offset - origin) / unit);
-      button.style.setProperty("--turn", progress.toFixed(4));
-      button.dataset.direction = horizontal
+      ring.style.setProperty("--turn", progress.toFixed(4));
+      const direction = horizontal
         ? (delta > 0 ? "right" : "left")
         : (delta > 0 ? "down" : "up");
+      if (button.dataset.direction !== direction) button.dataset.direction = direction;
       scheduleHide();
     }
     element.addEventListener("scroll", update, { passive: true, signal });
   }
 
-  watch(stage, false);
-  stage.querySelectorAll<HTMLElement>(".track").forEach(track => watch(track, true));
+  watch(stage);
+  for (const { gallery } of scenes) {
+    if (gallery) watch(gallery.track, gallery);
+  }
   stage.addEventListener("pointerdown", () => {
     touching = true;
     window.clearTimeout(timer);
@@ -66,6 +74,6 @@ export function bindMenuProgress(
   motion.addEventListener("change", hide, { signal });
   signal.addEventListener("abort", () => {
     hide();
-    button.style.removeProperty("--turn");
+    ring.style.removeProperty("--turn");
   });
 }

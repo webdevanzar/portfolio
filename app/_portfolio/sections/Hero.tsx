@@ -2,6 +2,7 @@ import { HeroActions } from "./HeroActions";
 import { SocialLinks } from "@/app/_components/SocialLinks";
 import { Scene } from "../Scene";
 import { fullName } from "@/app/_data/profile";
+import { Icon } from "@/app/_components/Icon";
 
 export function Hero() {
   return (
@@ -26,7 +27,7 @@ export function Hero() {
         I build web apps from scratch and keep them running in production.
       </p>
       <SocialLinks />
-      <HeroActions />
+      <HeroActions><Icon name="download" /></HeroActions>
     </Scene>
   );
 }

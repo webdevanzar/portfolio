@@ -1,19 +1,21 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
+import { Portrait } from "./Portrait";
 import { Scene } from "../Scene";
 import portrait from "./anzar-laptop.webp";
 
 export function About() {
+  const { props } = getImageProps({
+    src: portrait,
+    alt: "",
+    fill: true,
+    loading: "eager",
+    placeholder: "blur",
+    unoptimized: true,
+  });
   return (
     <Scene id="about">
       <div className="about-portrait">
-        <Image
-          src={portrait}
-          alt=""
-          fill
-          preload
-          placeholder="blur"
-          unoptimized
-        />
+        <Portrait {...props} />
       </div>
       <div className="about-copy">
         <h2>About</h2>

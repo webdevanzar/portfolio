@@ -1,7 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
-import { Icon } from "@/app/_components/Icon";
+import type { MouseEvent, ReactNode } from "react";
 import { scrollToProjects } from "./scrollToProjects";
 
 function animatePress(event: MouseEvent<HTMLAnchorElement>) {
@@ -41,7 +40,7 @@ function animatePress(event: MouseEvent<HTMLAnchorElement>) {
   }
 }
 
-export function HeroActions() {
+export function HeroActions({ children }: { children: ReactNode }) {
   return (
     <div className="actions">
       <a href="#projects" className="pill primary" onClick={animatePress}>
@@ -55,7 +54,7 @@ export function HeroActions() {
         onClick={animatePress}
       >
         <span className="ripple-clip" aria-hidden="true"><span className="ripple" /></span>
-        <Icon name="download" />
+        {children}
         Download CV
       </a>
     </div>

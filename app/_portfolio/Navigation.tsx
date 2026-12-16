@@ -22,14 +22,42 @@ export function Navigation({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    const stage = document.querySelector<HTMLElement>(".frame > main")!;
+    const stage = document.querySelector<HTMLElement>(".frame > .stages")!;
     const targets = sections.map(([id]) => document.getElementById(id)!);
     const phone = matchMedia("(width < 768px)");
+    let offsets: number[] = [];
+    let bottom = 0;
+    function update() {
+      const y = window.scrollY;
+      let index = 0;
+      while (index < offsets.length - 1 && y >= offsets[index + 1]) index++;
+      setActive(y >= bottom ? "contact" : targets[index].id);
+    }
+    function measure() {
+      if (phone.matches) return;
+      const { scrollY, innerHeight } = window;
+      offsets = targets.map(target =>
+        target.getBoundingClientRect().top + scrollY - innerHeight * 0.45
+      );
+      bottom = document.documentElement.scrollHeight - innerHeight - 2;
+      update();
+    }
+    const observer = new ResizeObserver(measure);
     const configure = () => {
       mobileScroll.current?.dispose();
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", measure);
       mobileScroll.current = phone.matches
         ? setupMobileScroll(stage, targets, setActive, toggle.current!)
         : null;
+      if (!phone.matches) {
+        measure();
+        observer.observe(stage);
+        for (const section of targets) observer.observe(section);
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", measure);
+      }
     };
     configure();
 
@@ -38,32 +66,13 @@ export function Navigation({ children }: { children: ReactNode }) {
       stage.scrollTo({ top: initial.offsetTop, behavior: "instant" });
     }
     phone.addEventListener("change", configure);
-    const update = () => {
-      if (phone.matches) return;
-      const atBottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 2;
-      if (atBottom) {
-        setActive("contact");
-        return;
-      }
-      let id = "home";
-      for (const target of targets) {
-        if (target.getBoundingClientRect().top > window.innerHeight * 0.45)
-          break;
-        id = target.id;
-      }
-      setActive(id);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
     return () => {
       mobileScroll.current?.dispose();
       mobileScroll.current = null;
       phone.removeEventListener("change", configure);
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measure);
+      observer.disconnect();
     };
   }, []);
 

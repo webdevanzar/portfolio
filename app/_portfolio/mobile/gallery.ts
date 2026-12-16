@@ -24,7 +24,9 @@ export function createGallery(track: HTMLElement, nativeParallax: boolean) {
           ? "instant"
           : "smooth",
     });
-    counter.textContent = `${number(index + 1)} / ${number(count)}`;
+    const label = `${number(index + 1)} / ${number(count)}`;
+    if (counter.textContent === label && count > 1) return;
+    counter.textContent = label;
     button.toggleAttribute("data-last", index === last);
     button.setAttribute(
       "aria-label",

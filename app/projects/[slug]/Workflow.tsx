@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Project } from "@/app/_data/projects";
-import { Icon } from "@/app/_components/Icon";
 import styles from "./project.module.css";
 
-export function Workflow({ workflow }: { workflow: Project["workflow"] }) {
+export function Workflow({ workflow, children }: {
+  workflow: Project["workflow"];
+  children: ReactNode;
+}) {
   const [index, setIndex] = useState(0);
   const { steps, record, title } = workflow;
   const step = steps[index];
@@ -35,7 +37,7 @@ export function Workflow({ workflow }: { workflow: Project["workflow"] }) {
           </div>
           <button type="button" onClick={() => setIndex(last ? 0 : index + 1)}>
             {last ? "Replay workflow" : "Next step"}{" "}
-            <Icon name="arrow" size={18} />
+            {children}
           </button>
         </div>
         <div className={styles.record}>

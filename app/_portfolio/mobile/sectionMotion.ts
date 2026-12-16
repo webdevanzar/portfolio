@@ -15,14 +15,14 @@ export function createSectionMotion(stage: HTMLElement, motion: MediaQueryList) 
     if (frame || !motion.matches) return;
     // Keep the current scene active while the finger is down.
     const limit = stage.clientHeight * 0.36;
-    stage.dataset.turning = "";
+    stage.toggleAttribute("data-turning", true);
     const top = start + limit * Math.tanh(delta * 0.5 / limit);
     stage.scrollTo({ top, behavior: "instant" });
   }
 
   function dragExit(start: number, delta: number) {
     if (!motion.matches) return;
-    stage.dataset.turning = "";
+    stage.toggleAttribute("data-turning", true);
     const top = start + Math.max(0, Math.min(delta, stage.clientHeight));
     stage.scrollTo({ top, behavior: "instant" });
   }
@@ -38,7 +38,7 @@ export function createSectionMotion(stage: HTMLElement, motion: MediaQueryList) 
 
     origin = start;
     target = end;
-    stage.dataset.turning = "";
+    stage.toggleAttribute("data-turning", true);
     const began = performance.now();
     const distance = Math.min(1, Math.abs(end - from) / stage.clientHeight);
     const time = (followThrough ? 700 : duration) * Math.sqrt(distance);

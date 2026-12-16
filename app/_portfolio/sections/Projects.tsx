@@ -1,5 +1,5 @@
 import { ProjectPending } from "@/app/_components/ProjectPending";
-import Image from "next/image";
+import { ProjectArt } from "@/app/_components/ProjectArt";
 import { Icon } from "@/app/_components/Icon";
 import { Tags } from "@/app/_components/Tags";
 import { Gallery } from "../Gallery";
@@ -22,12 +22,7 @@ export function Projects() {
             id={`project-${project.id}`}
           >
             <div className="preview">
-              <Image
-                src={`/images/${project.id}.svg`}
-                alt={`${project.title} interface illustration`}
-                loading="eager"
-                fill
-              />
+              <ProjectArt project={project} preview />
             </div>
             <div className="project-copy">
               <div className="category mono desktop-only">

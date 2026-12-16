@@ -15,11 +15,13 @@ Use `npm run lint` and `npm run build` to check changes.
 | `app/projects/[slug]/` | Shared detail page, loading state, walkthrough and scoped styles |
 | `app/_components/` | Shared icons, social links and technology tags |
 | `app/globals.css` | Color variables, typography and reduced motion |
-| `public/images/` | Local project illustrations, About image and monogram |
+| `public/images/` | Project illustrations |
+| `app/_portfolio/sections/anzar-laptop.webp` | About portrait |
+| `app/favicon.ico` | Browser tab icon |
 
 ## Projects
 
-Each project ID supplies the URL segment under `/projects/` and the illustration filename in `public/images/`. The array order determines the sequence of the cards and the next-project links. Workflow records are illustrative examples.
+Each project ID supplies the URL segment under `/projects/`. Import its SVG from `public/images/` in `app/_data/projects.ts` and set the project's `illustration` field to the imported image's `src`. The array order determines the sequence of the cards and the next-project links. Workflow records are illustrative examples.
 
 ## Interaction checks
 

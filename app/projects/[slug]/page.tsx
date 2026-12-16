@@ -1,6 +1,6 @@
 import { ProjectPending } from "@/app/_components/ProjectPending";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ProjectArt } from "@/app/_components/ProjectArt";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/app/_data/projects";
@@ -49,13 +49,7 @@ export default async function ProjectPage({ params }: Props) {
               </a>
             </div>
             <figure className={styles.visual}>
-              <Image
-                src={`/images/${project.id}.svg`}
-                width={800}
-                height={600}
-                alt={`${project.title} interface concept`}
-                loading="eager"
-              />
+              <ProjectArt project={project} />
             </figure>
           </header>
 
@@ -79,7 +73,9 @@ export default async function ProjectPage({ params }: Props) {
             </dl>
           </section>
 
-          <Workflow key={project.id} workflow={project.workflow} />
+          <Workflow key={project.id} workflow={project.workflow}>
+            <Icon name="arrow" size={18} />
+          </Workflow>
 
           <section className={styles.features}>
             <h2>Key capabilities</h2>

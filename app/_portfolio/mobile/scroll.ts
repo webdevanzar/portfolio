@@ -31,7 +31,7 @@ export function setupMobileScroll(
   let frame = 0;
   stage.dataset.enhanced = "";
 
-  function draw() {
+  function draw(resized = false) {
     const y = stage.scrollTop;
     let active = 0;
     for (const [index, scene] of scenes.entries()) {
@@ -60,6 +60,7 @@ export function setupMobileScroll(
       }
     }
     const scene = scenes[active];
+    if (current === active && !resized) return;
     if (current !== active) {
       current = active;
       onChange(scene.section.id);
@@ -82,15 +83,15 @@ export function setupMobileScroll(
     for (const scene of scenes) {
       scene.height = scene.section.offsetHeight;
       scene.start = scene.section.offsetTop;
-      scene.gallery?.measure();
     }
+    for (const scene of scenes) scene.gallery?.measure();
     alignGallery();
   }
 
   // Font loading and rotation can leave a stale snap position after reflow.
   function alignGallery() {
     if (stage.hasAttribute("data-turning")) return;
-    draw();
+    draw(true);
     const { start, gallery, height } = scenes[current];
     const error = Math.abs(stage.scrollTop - start);
     if (gallery && height <= viewport + 1 && error >= 1 && error < 24) {
@@ -153,7 +154,7 @@ export function setupMobileScroll(
     scene.gallery.show(index, true);
   }
   restoreGallery();
-  bindMenuProgress(stage, toggle, motion, signal);
+  bindMenuProgress(stage, toggle, motion, signal, () => viewport, scenes);
   window.addEventListener("hashchange", restoreGallery, { signal });
   function dispose() {
     controller.abort();

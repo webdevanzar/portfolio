@@ -1,6 +1,11 @@
+import erp from "@/public/images/erp.svg";
+import whatsapp from "@/public/images/whatsapp.svg";
+import backend from "@/public/images/backend.svg";
+
 export const projects = [
   {
     id: "erp",
+    illustration: erp.src as string,
     label: "Flagship",
     category: "Flagship SaaS Platform",
     title: "ERP / CRM SaaS Platform",
@@ -66,6 +71,7 @@ export const projects = [
   },
   {
     id: "whatsapp",
+    illustration: whatsapp.src as string,
     label: "Messaging API",
     category: "Communication Infrastructure",
     title: "WhatsApp Third-Party Provider Platform",
@@ -128,6 +134,7 @@ export const projects = [
   },
   {
     id: "backend",
+    illustration: backend.src as string,
     label: "Infrastructure",
     category: "Systems & Automation",
     title: "Backend Systems & Integrations",
