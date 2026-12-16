@@ -1,62 +1,256 @@
 @media (width < 768px) {
+  /* Block native scrolling and keep swipes away from the gallery handlers. */
+  .frame:has(#menu:popover-open) > .stages {
+    overflow: hidden;
+    pointer-events: none;
+    interactivity: inert;
+  }
+
   .menu-toggle, #menu {
-    --glass-rim: inset 0 1px 1px #ffffff54, inset 1px 0 1px #ffffff18,
-      inset -1px -1px 1px #c4beff25, inset 0 0 16px #f0edff08;
-    border: 1px solid #edeaff26;
+    --glass-edge: inset 0 1px 1px #ffffff82, inset 1px 0 1px #fff3,
+      inset -1px -1px 1px #e2ddff60, inset 0 0 9px #ffffff16;
+    border: 1px solid #ffffff24;
     background:
-      linear-gradient(135deg, #fff2, transparent 34%, transparent 67%, #aaa3df15),
-      #2b293a9c;
-    -webkit-backdrop-filter: blur(26px) saturate(155%);
-    backdrop-filter: blur(26px) saturate(155%);
-    box-shadow: var(--glass-rim), 0 14px 38px #03010a52;
+      radial-gradient(ellipse at 4% 0%, #fff3, transparent 42%),
+      radial-gradient(ellipse at 100% 100%, #bbb4ff20, transparent 44%),
+      linear-gradient(135deg, #e0ddff12, #201d300d 48%, #fff1),
+      #17162547;
+    -webkit-backdrop-filter: blur(11px) saturate(175%) brightness(.76);
+    backdrop-filter: blur(11px) saturate(175%) brightness(.76);
+    box-shadow: var(--glass-edge), 0 12px 32px #03010a4d;
     color: var(--text);
     -webkit-tap-highlight-color: transparent;
   }
+
   .menu-toggle {
-    width: 48px; height: 48px;
-    transition: transform .4s cubic-bezier(.2,.85,.25,1.35), background-color .25s;
+    position: relative;
+    width: 48px;
+    height: 48px;
+    transition: scale .42s cubic-bezier(.2,.84,.3,1.3), transform .4s var(--ease),
+      background-color .35s, box-shadow .35s;
   }
-  .menu-toggle:active { transform: scale(.89); }
-  .menu-toggle:has(+ :popover-open) { background-color: #645d806b; }
+  .menu-toggle:has(+ :popover-open) {
+    scale: 1.05;
+    background-color: #ada4fa24;
+    box-shadow: var(--glass-edge), 0 0 24px #baadff29;
+  }
+  .menu-toggle:active {
+    scale: .88;
+    transition-duration: .12s;
+  }
   .menu-glyph, .menu-glyph::before, .menu-glyph::after {
-    display: block; width: 17px; height: 1.5px; border-radius: 3px;
-    background: currentColor; transition: transform .36s var(--ease), background-color .2s;
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 4px;
+    background: currentColor;
+    transition: transform .45s var(--ease), background-color .22s;
   }
   .menu-glyph { position: relative; }
   .menu-glyph::before, .menu-glyph::after { content: ""; position: absolute; }
   .menu-glyph::before { transform: translateY(-5px); }
   .menu-glyph::after { transform: translateY(5px); }
-  .menu-toggle:has(+ :popover-open) .menu-glyph { background: transparent; transform: rotate(90deg); }
-  .menu-toggle:has(+ :popover-open) .menu-glyph::before { transform: rotate(45deg); }
-  .menu-toggle:has(+ :popover-open) .menu-glyph::after { transform: rotate(-45deg); }
+  .menu-progress {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    opacity: 0;
+    transform: rotate(-90deg) scale(.7);
+    transition: opacity .24s ease-out, transform .35s var(--ease);
+  }
+  .menu-progress circle:first-child { opacity: .13; }
+  .menu-progress circle:last-child {
+    stroke: var(--cream);
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--turn, 0));
+  }
+  .menu-toggle[data-direction="down"] { --heading: 90deg; }
+  .menu-toggle[data-direction="up"] { --heading: -90deg; }
+  .menu-toggle[data-direction="left"] { --heading: 180deg; }
+  .menu-toggle[data-direction]:not(:has(+ :popover-open)) {
+    & .menu-progress {
+      opacity: 1;
+      transform: rotate(-90deg) scale(1);
+      transition: opacity .15s, transform .32s cubic-bezier(.2,.8,.3,1.15);
+    }
+    & .menu-glyph {
+      background-color: transparent;
+      transform: rotate(var(--heading, 0deg));
+    }
+    & .menu-glyph::before { transform: translateY(-3.25px) rotate(45deg) scaleX(.56); }
+    & .menu-glyph::after { transform: translateY(3.25px) rotate(-45deg) scaleX(.56); }
+    & .menu-glyph, & .menu-glyph::before, & .menu-glyph::after {
+      transition: transform .3s var(--ease), background-color .14s;
+    }
+  }
+  .menu-toggle:has(+ :popover-open) .menu-glyph { background: transparent; transform: rotate(45deg); }
+  .menu-toggle:has(+ :popover-open) .menu-glyph::before { transform: translateY(0); }
+  .menu-toggle:has(+ :popover-open) .menu-glyph::after { transform: rotate(90deg); }
+
   #menu {
-    position: fixed; inset: auto 0 89px; width: min(354px, 100% - 56px);
-    max-height: calc(100dvh - 110px); margin: 0 auto; padding: 15px;
-    border-radius: 32px; overscroll-behavior: contain; scrollbar-width: none;
-    text-transform: none; font: 600 18px/24px var(--display); letter-spacing: .25px;
-    transform-origin: center calc(100% + 40px);
-    opacity: 0; transform: scale(.45,.25) translateY(20px);
-    transition: opacity .19s ease, transform .26s var(--ease),
-      display .27s allow-discrete, overlay .27s allow-discrete;
+    --menu-gap: clamp(28px, 5svh, 44px);
+    --menu-bottom: calc(74px + var(--menu-gap));
+    --folded: translateY(22px) scale(.16, .13);
+    position: fixed;
+    inset: auto 0 var(--menu-bottom);
+    width: min(308px, 100% - 48px);
+    max-height: calc(100dvh - var(--menu-bottom) - 20px);
+    margin: 0 auto;
+    padding: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    border-radius: 38px;
+    text-transform: none;
+    font: 600 16px/22px var(--display);
+    letter-spacing: .25px;
+    text-shadow: 0 1px 5px #080517aa;
+    transform-origin: center calc(100% + var(--menu-gap) + 25px);
+    opacity: 0;
+    transform: var(--folded);
+    pointer-events: none;
+    transition: transform .4s cubic-bezier(.45,0,.3,1), opacity .3s .05s ease-in,
+      display .4s allow-discrete, overlay .4s allow-discrete;
   }
   #menu:popover-open {
-    display: flex; flex-direction: column; gap: 2px; align-items: center;
-    opacity: 1; transform: none;
-    transition: opacity .2s ease-out, transform .46s cubic-bezier(.19,.87,.32,1.09);
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition: transform .56s cubic-bezier(.2,.84,.24,1.07), opacity .21s ease-out;
+  }
+  #menu::backdrop {
+    background: #06051530;
+    opacity: 0;
+    transition: opacity .34s, display .4s allow-discrete, overlay .4s allow-discrete;
+  }
+  #menu:popover-open::backdrop { opacity: 1; }
+
+  #menu:popover-open .menu-rail {
+    transform: none;
+    opacity: 1;
+    transition: opacity .26s .09s, transform .4s .07s var(--ease), background-color .2s;
   }
   @starting-style {
-    #menu:popover-open { opacity: 0; transform: scale(.24,.12) translateY(30px); }
+    #menu:popover-open { opacity: 0; transform: var(--folded); }
+    #menu:popover-open::backdrop { opacity: 0; }
+    #menu:popover-open .menu-rail {
+      opacity: 0;
+      transform: translateY(14px);
+    }
   }
-  #menu::backdrop { background: #08071233; }
-  #menu > a {
-    text-align: center; width: 100%; padding: 10px 16px; color: #efedf9;
-    transition: transform .24s var(--ease), background-color .2s, box-shadow .24s;
+
+  .menu-rail {
+    --depth: 0;
+    --stretch: 0;
+    position: relative;
+    isolation: isolate;
+    touch-action: pinch-zoom;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
-  #menu > a[aria-current], #menu > a:active {
-    color: white; background: linear-gradient(115deg, #ffffff26, #e6e2ff12);
-    box-shadow: inset 0 1px 1px #ffffff38, inset 0 -1px 1px #f3f2ff18, 0 3px 8px #09071d14;
+  .menu-rail a {
+    --lift: 0;
+    --pull: 0px;
+    --reach: 0px;
+    --weight: 0;
+    --settle: transform .48s cubic-bezier(.18, 1.55, .28, 1);
+    position: relative;
+    -webkit-user-drag: none;
+    border-radius: 100px;
   }
-  #menu > a:active { transform: scale(.96); }
-  #menu .socials { margin: 10px 0 2px; padding: 4px 12px; background: #14132347; border: 1px solid #ffffff17; border-radius: 999px; }
-  .socials a { width: 36px; height: 36px; background: transparent; color: var(--text); border-color: #ffffff1c; }
+  .menu-rail a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: calc(var(--weight) * var(--depth));
+    background:
+      radial-gradient(ellipse 55% 65% at var(--glint, 30%) 0%, #ffffff61, transparent),
+      radial-gradient(ellipse 42% 55% at calc(100% - var(--glint, 30%)) 104%, #beb3ff45, transparent),
+      linear-gradient(120deg, #e5e2ff22, #ffffff09 58%, #dedaff28);
+    box-shadow: var(--glass-edge), inset 0 0 12px #d3caff21, 0 5px 14px #05041a36;
+    transition: var(--settle), opacity .28s ease-out;
+  }
+  .menu-rail :is(span, svg) {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    transition: var(--settle);
+  }
+  .menu-rail[data-tracking] :is(span, svg),
+  .menu-rail[data-tracking] a::before { transition: none; }
+
+  .menu-sections > a {
+    display: grid;
+    place-items: center;
+    height: 46px;
+    padding: 8px 12px;
+    color: #f7f6ff;
+  }
+  .menu-sections a::before {
+    transform: translate3d(calc(var(--lean, 0px) * var(--depth)), var(--reach), 0)
+      scale(calc(.84 + .18 * var(--depth) - .06 * var(--stretch)),
+            calc(.52 + .58 * var(--depth) + .3 * var(--stretch)));
+  }
+  .menu-sections a span {
+    transform: translate3d(calc(var(--lean, 0px) * 1.6 * var(--lift)), var(--pull), 0)
+      scale(calc(1 + .14 * var(--lift)), calc(1 + (.14 + .05 * var(--stretch)) * var(--lift)));
+  }
+  .menu-sections:not([data-tracking]) a[aria-current]::before {
+    opacity: .64;
+    transform: none;
+  }
+  .menu-social {
+    width: fit-content;
+    margin: 10px auto 0;
+    touch-action: pan-y pinch-zoom;
+  }
+  #menu .socials {
+    gap: 10px;
+    margin: 0;
+    padding: 4px;
+    border-radius: 999px;
+    background: #0a091a36;
+    box-shadow: inset 0 1px 2px #03020e55, 0 1px 1px #ffffff20;
+  }
+  #menu .socials a {
+    width: 44px;
+    height: 40px;
+    background: none;
+    border: none;
+    color: var(--text);
+  }
+  .menu-social a::before {
+    transform: translate3d(var(--reach), calc(-3px * var(--depth)), 0)
+      scale(calc(.64 + .6 * var(--depth) + .56 * var(--stretch)),
+            calc(.74 + .57 * var(--depth) - .12 * var(--stretch)));
+  }
+  .menu-social svg {
+    transform: translate3d(var(--pull), calc(-3px * var(--lift)), 0)
+      scale(calc(1.12 + .38 * var(--lift)));
+  }
+  .menu-rail a[data-preview]::before { opacity: .8; transform: none; }
+
+  /* Keep every link reachable when the popover needs its own scrollbar. */
+  @media (height < 500px) {
+    .menu-sections { touch-action: pan-y pinch-zoom; }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #menu, .menu-toggle { background-color: #242331; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #menu, .menu-toggle { background-color: #242331; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #menu::backdrop { transition: none; }
+  }
 }

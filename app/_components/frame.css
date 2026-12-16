@@ -43,8 +43,10 @@ footer.edge { align-items: end; padding: 0 32px 24px; }
     height: calc(100vh - 16px);
     height: calc(100dvh - 16px);
     display: flex; flex-direction: column;
-    background: linear-gradient(to right,#ffffff09 1px,transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(to bottom,#ffffff09 1px,transparent 1px) 0 0 / 24px 24px, var(--split);
+    --frame-grid:
+      linear-gradient(to right, #ffffff09 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(to bottom, #ffffff09 1px, transparent 1px) 0 0 / 24px 24px;
+    background: var(--frame-grid), var(--split);
   }
   .edge { padding: 16px 16px 4px; flex-shrink: 0; }
   .edge > div > span:first-child { color: var(--cream); }
@@ -56,4 +58,57 @@ footer.edge { align-items: end; padding: 0 32px 24px; }
 @media (max-height:440px) and (width < 768px) {
   .edge { padding-top: 8px; }
   footer.edge { padding-bottom: 8px; }
+}
+
+/* A shared overlay stays outside the moving gallery and project artwork. */
+@media (width >= 768px) {
+  .frame > main[data-project-pending] { min-height: calc(100svh - 162px); }
+}
+.project-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .22s ease, visibility 0s .22s;
+  color: var(--text);
+  font: 600 13px/20px var(--display);
+  letter-spacing: .04em;
+  background: #0d0d0f38;
+}
+.project-loader::before, .project-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 999px;
+}
+.project-loader::before {
+  z-index: -1;
+  width: 198px;
+  height: 68px;
+  background: linear-gradient(130deg, #ffffff19, transparent 55%), #191829a6;
+  backdrop-filter: blur(16px) saturate(155%);
+  border: 1px solid #ffffff24;
+  box-shadow: inset 0 1px 1px #ffffff52, 0 12px 34px #07061144;
+}
+.project-loader::after {
+  width: 112px;
+  height: 2px;
+  translate: 0 17px;
+  background: linear-gradient(90deg, #ffffff20 30%, var(--cream), var(--primary), #ffffff20 70%) 100% 0 / 300% 100%;
+}
+.frame:has([data-project-pending]) .project-loader {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .22s .12s ease, visibility 0s .12s;
+}
+.frame:has([data-project-pending]) .project-loader::after {
+  animation: load-project 1.35s ease-in-out infinite;
+}
+@keyframes load-project {
+  to { background-position: 0 0; }
 }

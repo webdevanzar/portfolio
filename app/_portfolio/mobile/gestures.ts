@@ -1,14 +1,17 @@
 import type { createGallery } from "./gallery";
+import type { createSectionMotion } from "./sectionMotion";
 
 type Scene = {
   gallery: ReturnType<typeof createGallery> | null;
   height: number;
+  start: number;
 };
 
 export function bindGestures(
   stage: HTMLElement,
   activeScene: () => Scene,
   step: (direction: number, horizontal?: boolean) => void,
+  transition: ReturnType<typeof createSectionMotion>,
   signal: AbortSignal,
 ) {
   let drag: {
@@ -17,11 +20,18 @@ export function bindGestures(
     pointer: number;
     axis?: "x" | "y";
     startLeft: number;
+    exitStart?: number;
+    scene: Scene;
   } | null = null;
   function down(event: PointerEvent) {
-    if (!event.isPrimary || event.button !== 0 || !activeScene().gallery)
-      return;
+    if (!event.isPrimary || event.button !== 0) return;
+    const scene = activeScene();
+    if (!scene.gallery) {
+      if (!stage.hasAttribute("data-paged") || event.pointerType === "mouse") return;
+      if ((event.target as Element).closest("input, textarea, select")) return;
+    }
     drag = {
+      scene,
       x: event.clientX,
       y: event.clientY,
       pointer: event.pointerId,
@@ -29,8 +39,8 @@ export function bindGestures(
     };
   }
   function move(event: PointerEvent) {
-    const { gallery } = activeScene();
-    if (!drag || event.pointerId !== drag.pointer || !gallery) return;
+    if (!drag || event.pointerId !== drag.pointer) return;
+    const { gallery, start } = drag.scene;
     const dx = drag.x - event.clientX;
     const dy = drag.y - event.clientY;
     if (!drag.axis) {
@@ -38,8 +48,31 @@ export function bindGestures(
       drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
       stage.setPointerCapture(event.pointerId);
       // If the previous card is still settling, continue from what is visible.
-      drag.startLeft = gallery.track.scrollLeft;
+      drag.startLeft = gallery?.track.scrollLeft ?? 0;
     }
+    if (!gallery) {
+      if (drag.axis === "y" && activeScene() === drag.scene) transition.preview(start, dy);
+      return;
+    }
+    // At the last card, transfer the same vertical drag to the page. Keep
+    // its origin even when the next section becomes active under the finger.
+    if (drag.axis === "y" && gallery.index === gallery.last) {
+      const edge = start + drag.scene.height - stage.clientHeight;
+      if (drag.exitStart === undefined && dy > 0 && Math.abs(stage.scrollTop - edge) <= 1 &&
+          !stage.hasAttribute("data-turning") && activeScene() === drag.scene) {
+        drag.exitStart = edge;
+        gallery.show(gallery.last, true);
+      }
+      if (drag.exitStart !== undefined) {
+        transition.dragExit(drag.exitStart, dy);
+        if (dy > 0) return;
+        transition.cancel();
+        drag.exitStart = undefined;
+      }
+    }
+    // A second swipe can reverse the section change, but must not leave a
+    // gallery partway between cards while that transition is running.
+    if (stage.hasAttribute("data-turning") || activeScene() !== drag.scene) return;
     const delta = drag.axis === "x" ? dx : dy;
     gallery.track.scrollLeft =
       drag.startLeft +
@@ -54,11 +87,19 @@ export function bindGestures(
     const delta = horizontal
       ? start.x - event.clientX
       : start.y - event.clientY;
-    if (event.type === "pointercancel" || Math.abs(delta) < 32) {
-      const gallery = activeScene().gallery;
-      gallery?.show(gallery.index);
+    if (start.exitStart !== undefined) {
+      const advance = event.type === "pointerup" && delta >= 32;
+      const end = advance ? start.scene.start + start.scene.height : start.exitStart;
+      transition.settle(start.exitStart, end, true);
       return;
     }
+    if (event.type === "pointercancel" || Math.abs(delta) < 32) {
+      const { gallery } = start.scene;
+      if (gallery) gallery.show(gallery.index);
+      else if (!horizontal) step(0);
+      return;
+    }
+    if (horizontal && !start.scene.gallery) return;
     step(Math.sign(delta), horizontal);
   }
   function click(event: MouseEvent) {
@@ -69,8 +110,10 @@ export function bindGestures(
     }
   }
   function key(event: KeyboardEvent) {
+    const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
     if (
-      !activeScene().gallery ||
+      (!activeScene().gallery && (horizontal || !stage.hasAttribute("data-paged"))) ||
+      (event.target as Element).closest("input, textarea, select") ||
       event.altKey ||
       event.metaKey ||
       event.ctrlKey

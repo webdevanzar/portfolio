@@ -80,26 +80,31 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      linear-gradient(to right, #ffffff06 1px, transparent 1px) 0 0 / 22px 22px,
-      linear-gradient(to bottom, #ffffff06 1px, transparent 1px) 0 0 / 22px 22px,
-      linear-gradient(to right, #212121 50%, #1d1d2b 50%);
+    background: var(--frame-grid), linear-gradient(to right, #212121 50%, #1d1d2b 50%);
     opacity: 0;
-    transition: opacity .45s var(--ease);
+    transition: opacity .8s ease-in-out;
   }
 
   .frame:has(#menu a[href="#about"][aria-current]) {
     &::after { opacity: 1; }
     & .menu-toggle { color: var(--cream); }
   }
-}
 
-@media (width < 768px) and (height > 650px) {
-  .frame:has(#menu a[href="#about"][aria-current]) {
-    & .menu-toggle { transform: translateY(-7svh) scale(1.12); }
-    & #menu {
-      bottom: calc(96px + 7svh);
-      max-height: calc(100dvh - 7svh - 116px);
+  /* Blend with the visible portion of About, including reversed swipes. */
+  @supports (timeline-scope: --about-color) and (animation-range: entry 0% exit 100%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .frame { timeline-scope: --about-color; }
+      #about { view-timeline-name: --scene, --about-color; }
+      .frame::after {
+        transition: none;
+        animation: about-color auto ease-in-out both;
+        animation-timeline: --about-color;
+      }
     }
   }
+}
+
+@keyframes about-color {
+  entry 0%, exit 100% { opacity: 0; }
+  entry 100%, exit 0% { opacity: 1; }
 }

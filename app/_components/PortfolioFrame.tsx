@@ -1,12 +1,6 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 
-export function PortfolioFrame({
-  children,
-  navigation,
-}: {
-  children: ReactNode;
-  navigation: ReactNode;
-}) {
+export function PortfolioFrame({ children }: { children: ReactNode }) {
   return (
     <div className="frame">
       <header className="edge mono">
@@ -20,26 +14,32 @@ export function PortfolioFrame({
         </div>
       </header>
       {children}
-      <footer className="edge mono">
-        <div>
-          <span>Local Time</span>
-          <span className="desktop-only">India / IST</span>
-          <span className="mobile-only">India · IST</span>
-        </div>
-        {navigation}
-        <div className="desktop-only">
-          <span>Status: Available</span>
-          <span>Mode: Build</span>
-        </div>
-        <div className="mobile-only">
-          <span>
-            Status <small>- Open</small>
-          </span>
-          <span>
-            Mode <small>- Build</small>
-          </span>
-        </div>
-      </footer>
+      <div className="project-loader" role="status">Loading project</div>
     </div>
+  );
+}
+
+export function PortfolioFooter({ children }: { children: ReactNode }) {
+  return (
+    <footer className="edge mono">
+      <div>
+        <span>Local Time</span>
+        <span className="desktop-only">India / IST</span>
+        <span className="mobile-only">India · IST</span>
+      </div>
+      {children}
+      <div className="desktop-only">
+        <span>Status: Available</span>
+        <span>Mode: Build</span>
+      </div>
+      <div className="mobile-only">
+        <span>
+          Status <small>- Open</small>
+        </span>
+        <span>
+          Mode <small>- Build</small>
+        </span>
+      </div>
+    </footer>
   );
 }

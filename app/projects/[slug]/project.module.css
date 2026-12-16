@@ -289,6 +289,10 @@
   color: var(--tint);
 }
 
+@keyframes settle {
+  from { transform: translateY(10px); }
+  to { transform: none; }
+}
 @keyframes rise {
   from {
     opacity: 0;
@@ -301,7 +305,7 @@
 }
 @keyframes unfold {
   from {
-    opacity: 0;
+    opacity: .82;
     transform: perspective(900px) rotateY(-9deg) translateY(18px) scale(0.965);
   }
   to {
@@ -320,7 +324,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hero > div {
-    animation: rise 0.65s var(--ease) both;
+    animation: settle 0.55s var(--ease) both;
   }
   .visual {
     animation: unfold 0.82s 0.08s var(--ease) both;

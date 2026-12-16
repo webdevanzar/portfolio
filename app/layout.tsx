@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { fullName } from "./_data/profile";
 import localFont from "next/font/local";
+import { PortfolioFrame } from "./_components/PortfolioFrame";
 import "./globals.css";
 
 const orbitron = localFont({
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${orbitron.variable} ${lekton.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <PortfolioFrame>{children}</PortfolioFrame>
+      </body>
     </html>
   );
 }

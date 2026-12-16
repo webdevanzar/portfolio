@@ -10,6 +10,8 @@
     display: block; flex: 1; min-height: 0; width: 100%; padding: 0 16px; margin: 0;
     position: relative; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none;
   }
+  .frame > .stages[data-turning] { scroll-snap-type: none; }
+  .frame > .stages[data-paged] { touch-action: pinch-zoom; }
   .stages section, #home {
     min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin: 0;
   }
@@ -56,7 +58,7 @@
   .track > article { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
   .project, .project-copy { padding: 0; gap: 8px; display: flex; background: transparent; border: none; border-radius: 0; }
   .project-copy, .project-copy > p { flex: none; margin: 0; }
-  .project:focus-within { outline: 1px solid var(--cream); outline-offset: -1px; }
+  .project:has(:focus-visible) { outline: 1px solid var(--cream); outline-offset: -1px; }
   .preview { border-radius: 16px; border: 1px solid var(--line); background: var(--card); aspect-ratio: 4/3; max-height: clamp(108px, 100dvh - 488px, 36dvh); }
   .projects, .contact { padding-block: 8px; }
   .technologies { order: 1; margin: 0; border: 0; padding-top: 4px; display: grid; gap: 4px; }

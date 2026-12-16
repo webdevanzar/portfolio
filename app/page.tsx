@@ -1,4 +1,4 @@
-import { PortfolioFrame } from "./_components/PortfolioFrame";
+import { PortfolioFooter } from "./_components/PortfolioFrame";
 import { SocialLinks } from "@/app/_components/SocialLinks";
 import { Navigation } from "./_portfolio/Navigation";
 import { Hero } from "./_portfolio/sections/Hero";
@@ -15,13 +15,7 @@ import "./_portfolio/sections/skills.css";
 
 export default function Home() {
   return (
-    <PortfolioFrame
-      navigation={
-        <Navigation>
-          <SocialLinks />
-        </Navigation>
-      }
-    >
+    <>
       <main className="stages">
         <Hero />
         <Projects />
@@ -30,6 +24,11 @@ export default function Home() {
         <Skills />
         <Contact />
       </main>
-    </PortfolioFrame>
+      <PortfolioFooter>
+        <Navigation>
+          <SocialLinks />
+        </Navigation>
+      </PortfolioFooter>
+    </>
   );
 }

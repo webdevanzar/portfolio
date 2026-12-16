@@ -1,12 +1,16 @@
 import { bindGestures } from "./gestures";
 import { createGallery } from "./gallery";
+import { createSectionMotion } from "./sectionMotion";
+import { bindMenuProgress } from "./menuProgress";
 
 export function setupMobileScroll(
   stage: HTMLElement,
   sections: HTMLElement[],
   onChange: (id: string) => void,
+  toggle: HTMLButtonElement,
 ) {
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const transition = createSectionMotion(stage, motion);
   const nativeParallax = CSS.supports(
     "(animation-timeline: --scene) and (animation-range: entry 0% exit 100%)",
   );
@@ -61,6 +65,7 @@ export function setupMobileScroll(
       onChange(scene.section.id);
     }
     stage.toggleAttribute("data-gallery", !!scene.gallery);
+    stage.toggleAttribute("data-paged", motion.matches && scene.height <= viewport + 1);
   }
 
   function scheduleDraw() {
@@ -72,6 +77,7 @@ export function setupMobileScroll(
   }
 
   function measure() {
+    transition.cancel();
     viewport = stage.clientHeight;
     for (const scene of scenes) {
       scene.height = scene.section.offsetHeight;
@@ -83,6 +89,7 @@ export function setupMobileScroll(
 
   // Font loading and rotation can leave a stale snap position after reflow.
   function alignGallery() {
+    if (stage.hasAttribute("data-turning")) return;
     draw();
     const { start, gallery, height } = scenes[current];
     const error = Math.abs(stage.scrollTop - start);
@@ -92,6 +99,7 @@ export function setupMobileScroll(
   }
 
   function step(direction: number, horizontal = false) {
+    if (transition.handleRepeat(direction)) return;
     const { gallery, start, height } = scenes[current];
     if (gallery) {
       // Keep oversized cards readable without letting native scroll skip slides.
@@ -116,7 +124,7 @@ export function setupMobileScroll(
       }
     }
     const destination = scenes[current + direction];
-    if (destination) stage.scrollTo({ top: destination.start });
+    transition.settle(start, destination?.start ?? start);
   }
 
   const observer = new ResizeObserver(measure);
@@ -126,29 +134,35 @@ export function setupMobileScroll(
   const { signal } = controller;
   stage.addEventListener("scroll", scheduleDraw, { passive: true, signal });
   stage.addEventListener("scrollend", alignGallery, { signal });
-  bindGestures(stage, () => scenes[current], step, signal);
+  bindGestures(stage, () => scenes[current], step, transition, signal);
+  document.getElementById("menu")?.addEventListener("beforetoggle", transition.cancel, { signal });
   motion.addEventListener("change", measure, { signal });
   measure();
-  function restoreProject() {
-    const card = document.getElementById(location.hash.slice(1));
-    if (!card?.classList.contains("project")) return;
-    const scene = scenes.find(({ section }) => section.contains(card));
+  function restoreGallery() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const scene = scenes.find(({ section }) => section.contains(target));
     if (!scene?.gallery) return;
+    const index = target === scene.section
+      ? 0
+      : Array.from(scene.gallery.track.children).indexOf(target);
+    if (index < 0) return;
+    transition.cancel();
     stage.scrollTo({ top: scene.start, behavior: "instant" });
     draw();
-    scene.gallery.show(
-      Array.from(scene.gallery.track.children).indexOf(card),
-      true,
-    );
+    scene.gallery.show(index, true);
   }
-  restoreProject();
-  window.addEventListener("hashchange", restoreProject, { signal });
+  restoreGallery();
+  bindMenuProgress(stage, toggle, motion, signal);
+  window.addEventListener("hashchange", restoreGallery, { signal });
   function dispose() {
     controller.abort();
+    transition.cancel();
     observer.disconnect();
     cancelAnimationFrame(frame);
     delete stage.dataset.enhanced;
     delete stage.dataset.gallery;
+    delete stage.dataset.paged;
     for (const { gallery, panel } of scenes) {
       gallery?.dispose();
       if (!nativeParallax)
@@ -157,6 +171,7 @@ export function setupMobileScroll(
     }
   }
   async function jumpTo(section: HTMLElement) {
+    transition.cancel();
     await goToSection(section);
     draw();
     scenes[current].gallery?.show(0, true);

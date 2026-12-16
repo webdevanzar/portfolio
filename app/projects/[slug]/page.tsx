@@ -1,3 +1,4 @@
+import { ProjectPending } from "@/app/_components/ProjectPending";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import { notFound } from "next/navigation";
 import { projects } from "@/app/_data/projects";
 import { fullName } from "@/app/_data/profile";
 import { Icon } from "@/app/_components/Icon";
-import { PortfolioFrame } from "@/app/_components/PortfolioFrame";
+import { PortfolioFooter } from "@/app/_components/PortfolioFrame";
 import { Workflow } from "./Workflow";
 import styles from "./project.module.css";
 
@@ -33,14 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
   const number = (n: number) => String(n).padStart(2, "0");
   return (
-    <PortfolioFrame
-      navigation={
-        <Link className={styles.back} href={"/#project-" + project.id} aria-label="All projects">
-          <Icon name="arrow" size={20} />
-          <span className="desktop-only">All projects</span>
-        </Link>
-      }
-    >
+    <>
       <main key={project.id} className={styles.page} data-project={project.id}>
         <div className={styles.content}>
           <header className={styles.hero}>
@@ -102,9 +96,16 @@ export default async function ProjectPage({ params }: Props) {
               <h2>{next.title}</h2>
             </div>
             <Icon name="arrow" size={32} />
+            <ProjectPending />
           </Link>
         </div>
       </main>
-    </PortfolioFrame>
+      <PortfolioFooter>
+        <Link className={styles.back} href={"/#project-" + project.id} aria-label="All projects">
+          <Icon name="arrow" size={20} />
+          <span className="desktop-only">All projects</span>
+        </Link>
+      </PortfolioFooter>
+    </>
   );
 }

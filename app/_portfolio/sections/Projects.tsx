@@ -1,3 +1,4 @@
+import { ProjectPending } from "@/app/_components/ProjectPending";
 import Image from "next/image";
 import { Icon } from "@/app/_components/Icon";
 import { Tags } from "@/app/_components/Tags";
@@ -48,6 +49,7 @@ export function Projects() {
                 aria-label={`View Project — ${project.title}`}
               >
                 View Project <Icon name="next" />
+                <ProjectPending />
               </Link>
             </div>
           </article>

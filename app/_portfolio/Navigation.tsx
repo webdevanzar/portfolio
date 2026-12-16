@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { setupMobileScroll } from "./mobile/scroll";
+import { MenuRail } from "./mobile/MenuRail";
 
 const sections = [
   ["home", "Home"],
@@ -15,6 +16,7 @@ const sections = [
 export function Navigation({ children }: { children: ReactNode }) {
   const [active, setActive] = useState("home");
   const menu = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const mobileScroll = useRef<ReturnType<typeof setupMobileScroll> | null>(
     null,
   );
@@ -26,7 +28,7 @@ export function Navigation({ children }: { children: ReactNode }) {
     const configure = () => {
       mobileScroll.current?.dispose();
       mobileScroll.current = phone.matches
-        ? setupMobileScroll(stage, targets, setActive)
+        ? setupMobileScroll(stage, targets, setActive, toggle.current!)
         : null;
     };
     configure();
@@ -83,7 +85,7 @@ export function Navigation({ children }: { children: ReactNode }) {
             void mobileScroll.current?.jumpTo(document.getElementById(id)!);
           }}
         >
-          {label}
+          {mobile ? <span>{label}</span> : label}
         </a>
       );
     });
@@ -95,16 +97,21 @@ export function Navigation({ children }: { children: ReactNode }) {
         {links(false)}
       </nav>
       <button
+        ref={toggle}
         type="button"
         className="menu-toggle"
         aria-label="Toggle navigation menu"
         popoverTarget="menu"
       >
+        <svg className="menu-progress" aria-hidden="true" viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="19" />
+          <circle cx="22" cy="22" r="19" pathLength="1" />
+        </svg>
         <span className="menu-glyph" aria-hidden="true" />
       </button>
       <nav id="menu" ref={menu} popover="auto" aria-label="Mobile sections">
-        {links(true)}
-        {children}
+        <MenuRail>{links(true)}</MenuRail>
+        <MenuRail horizontal>{children}</MenuRail>
       </nav>
     </>
   );
