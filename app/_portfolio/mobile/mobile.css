@@ -1,10 +1,11 @@
 @import "./menu.css";
+@import "./parallax.css";
 
 /* On phones, the frame stays in view while the content scrolls. */
 @media (width < 768px) {
   :root { --accent: var(--cream); }
   body { padding: 8px; font-size: 13px; line-height: 20px; letter-spacing: .1px; }
-  .desktop-only, .dock, .home .socials, .actions svg, .frame::before, .timeline::before { display: none !important; }
+  .desktop-only, .dock, .home .socials, .actions svg, .frame::before { display: none !important; }
   .frame {
     height: calc(100vh - 16px);
     height: calc(100dvh - 16px);
@@ -25,22 +26,6 @@
     min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin: 0;
   }
   .frame section { display: grid; grid-template-columns: minmax(0,1fr); }
-  /* Only the panel moves. Its section stays put as the native snap target. */
-
-  .frame > main[data-enhanced] .panel {
-    transform: translate3d(0, var(--shift, 0px), 0) scale(calc(1 - var(--depth, 0) * .085));
-    opacity: clamp(0, calc(1.28 - var(--depth, 0) * 1.28), 1);
-    --feather: min(42px, calc(var(--depth, 0) * 160px));
-    mask-image: linear-gradient(to bottom, transparent var(--top),
-      black calc(var(--top) + var(--feather)),
-      black calc(100% - var(--bottom) - var(--feather)),
-      transparent calc(100% - var(--bottom)));
-  }
-  .panel :is(h1, .gallery-heading, .statement, .contact-info) {
-    translate: 0 calc(var(--drift, 0px) * -.65);
-  }
-  .geometry img { translate: 0 var(--drift, 0px); }
-  .panel .about-copy, .panel .actions { translate: 0 calc(var(--drift, 0px) * .4); }
   .frame > main[data-enhanced] .track {
     overflow: hidden; scroll-behavior: auto; scroll-snap-type: none;
     touch-action: pan-y pinch-zoom; user-select: none;
@@ -55,20 +40,20 @@
     border-radius: 2px; background: var(--cream);
     transform: translateX(calc(var(--index, 0) * 100%));
   }
-  .panel, .about, .contact, .projects, .experience, .skills {
+  .panel, .about, .contact, .projects, .skills {
     display: flex; flex-direction: column; gap: 16px; justify-content: center; align-items: stretch;
     min-height: 100%; padding: 16px 0;
   }
-  h1, .contact h2 { font: 700 32px/36px var(--display); letter-spacing: -.5px; }
+  .contact h2 { font: 700 32px/36px var(--display); letter-spacing: -.5px; }
   h2, .skills h2 { font: 600 28px/34px var(--display); letter-spacing: -.25px; }
   .home { padding: 24px 0 56px; margin: 0; min-height: 100%; scroll-margin: 0; align-items: center; }
-  .intro { font-size: 18px; line-height: 24px; letter-spacing: .25px; }
-  .role { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--cream); letter-spacing: .05em; }
+  .intro { font-size: 16px; line-height: 20px; }
+  .role { color: var(--cream); letter-spacing: .04em; }
   .role span:last-child { color: var(--muted); }
-  .summary { margin: 0; font-size: 13px; line-height: 20px; max-width: 320px; }
+  .summary { margin: 0; font-size: 13px; line-height: 20px; max-width: 320px; text-wrap: balance; }
   .actions { margin: 0; gap: 8px; padding-top: 4px; }
-  .actions .pill, .details, .timeline header p { font: 600 12px/16px var(--display); letter-spacing: .8px; }
-  .actions .pill { padding: 4px 16px; position: relative; }
+  .actions .pill, .details { font: 600 12px/16px var(--display); letter-spacing: .8px; }
+  .actions .pill { padding: 10px 18px; position: relative; }
   .primary { border: 0; }
   .actions .pill::after, .submit-row button::after { content: ""; position: absolute; inset: -8px 0; }
   .gallery-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -88,18 +73,8 @@
   .details { color: var(--text); border-bottom: 1px solid; padding-bottom: 2px; }
   .tags li { padding: 2px 8px; background: transparent; border: 1px solid var(--line); }
   .technologies li:first-child { color: var(--cream); }
-  .about { position: relative; text-align: center; padding: 24px 16px; }
-  .about-copy { position: relative; z-index: 1; }
-  .about-copy .lead { font-size: 15px; line-height: 24px; }
-  .about-copy p:nth-child(3), .statement span, .timeline .mono, .skills article h3, .contact-info h3 { color: var(--cream); }
-  .geometry { width: 100%; position: absolute; inset: 0; aspect-ratio: auto; border: none; background: transparent; }
-  .geometry img { opacity: .25; }
-  .geometry::after { content: ""; position: absolute; inset: 0; background: #0d0d0f73; }
-  .statement, .timeline { padding: 0; border: 0; margin: 0; }
-  .timeline article, .skills article { background: #242428d9; gap: 8px; }
-  .timeline article { padding: 16px; }
-  .timeline .mono { text-transform: uppercase; }
-  .timeline .tags { margin: 0; }
+  .skills article h3, .contact-info h3 { color: var(--cream); }
+  .skills article { background: #242428d9; gap: 8px; }
   .skills .tags li { padding-block: 4px; color: var(--text); }
   .education { padding-top: 8px; margin: 0; }
   .education h3 { font: 400 11px/16px var(--code); letter-spacing: .8px; }
@@ -135,7 +110,7 @@
   .actions .pill { padding-inline: 12px; }
 }
 @media (max-height:650px) and (width < 768px) {
-  .projects, .contact, .about .about-copy { gap: 8px; }
+  .projects, .contact { gap: 8px; }
   .preview { max-height: clamp(108px, 100dvh - 454px, 36dvh); }
   .project, .project-copy { gap: 4px; }
   .project h3 { font-size: 20px; line-height: 24px; }
@@ -153,6 +128,8 @@
   footer.edge { padding-bottom: 8px; }
   .menu-toggle { width: 40px; height: 40px; }
   .home { gap: 4px; }
+  .home h1 { font-size: 38px; }
+  .actions .pill { padding-block: 5px; }
 }
 @media (480px <= width < 768px) and (max-height: 600px) {
   .projects .project { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: center; }

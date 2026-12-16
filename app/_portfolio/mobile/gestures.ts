@@ -11,12 +11,22 @@ export function bindGestures(
   step: (direction: number, horizontal?: boolean) => void,
   signal: AbortSignal,
 ) {
-  let drag: { x: number; y: number; pointer: number; axis?: "x" | "y" } | null =
-    null;
+  let drag: {
+    x: number;
+    y: number;
+    pointer: number;
+    axis?: "x" | "y";
+    startLeft: number;
+  } | null = null;
   function down(event: PointerEvent) {
     if (!event.isPrimary || event.button !== 0 || !activeScene().gallery)
       return;
-    drag = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
+    drag = {
+      x: event.clientX,
+      y: event.clientY,
+      pointer: event.pointerId,
+      startLeft: 0,
+    };
   }
   function move(event: PointerEvent) {
     const { gallery } = activeScene();
@@ -31,10 +41,12 @@ export function bindGestures(
         return;
       }
       stage.setPointerCapture(event.pointerId);
+      // If the previous card is still settling, continue from what is visible.
+      drag.startLeft = gallery.track.scrollLeft;
     }
     const delta = drag.axis === "x" ? dx : dy;
     gallery.track.scrollLeft =
-      gallery.index * gallery.width +
+      drag.startLeft +
       Math.sign(delta) * Math.min(gallery.width, Math.abs(delta));
   }
   function up(event: PointerEvent) {

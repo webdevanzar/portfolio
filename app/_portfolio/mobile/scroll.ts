@@ -7,57 +7,71 @@ export function setupMobileScroll(
   onChange: (id: string) => void,
 ) {
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const nativeParallax = CSS.supports(
+    "(animation-timeline: --scene) and (animation-range: entry 0% exit 100%)",
+  );
   const scenes = sections.map((section) => {
-    const panel = section.querySelector<HTMLElement>(".panel")!;
-    const track = panel.querySelector<HTMLElement>(".track");
+    const track = section.querySelector<HTMLElement>(".track");
     return {
       section,
-      panel,
-      gallery: track ? createGallery(track) : null,
+      panel: section.querySelector<HTMLElement>(".panel")!,
+      progress: NaN,
+      visible: false,
+      gallery: track ? createGallery(track, nativeParallax) : null,
       start: 0,
       height: 0,
-      previous: NaN,
     };
   });
   let viewport = 0;
-  let current = 0;
+  let current = -1;
+  let frame = 0;
   stage.dataset.enhanced = "";
 
   function draw() {
     const y = stage.scrollTop;
     let active = 0;
-    for (const [i, scene] of scenes.entries()) {
-      const { panel, height, start } = scene;
-      if (start <= y + viewport / 2) active = i;
-      const offset = y - start;
-      const edge =
-        offset < 0 ? offset : Math.max(0, offset - (height - viewport));
-      panel.style.pointerEvents =
-        Math.abs(edge) > viewport / 2 ? "none" : "auto";
-      const drift = motion.matches
-        ? Math.max(-1, Math.min(1, edge / viewport))
-        : 0;
-      if (scene.previous === drift) continue;
-      scene.previous = drift;
-      const shift = drift * viewport * 0.76;
-      panel.style.setProperty("--shift", `${shift}px`);
-      panel.style.setProperty("--depth", String(Math.abs(drift)));
-      panel.style.setProperty("--drift", `${drift * 55}px`);
-      panel.style.setProperty("--top", `${Math.max(0, -shift)}px`);
-      panel.style.setProperty("--bottom", `${Math.max(0, shift)}px`);
+    for (const [index, scene] of scenes.entries()) {
+      if (scene.start <= y + viewport / 2) active = index;
+      // Choose the entry card at the edge, never halfway through a reveal.
+      const visible = scene.start < y + viewport && scene.start + scene.height > y;
+      if (scene.gallery && visible && !scene.visible) {
+        scene.gallery.show(y > scene.start ? scene.gallery.last : 0, true);
+      }
+      scene.visible = visible;
+    }
+    // Older mobile browsers lack CSS view timelines. Keep tall sections
+    // stationary while the reader scrolls through their interior.
+    if (!nativeParallax && viewport) {
+      for (const scene of scenes) {
+        const start = y - scene.start;
+        const distance = Math.min(0, start) + Math.max(0, start + viewport - scene.height);
+        const p = motion.matches ? Math.max(-1, Math.min(1, distance / viewport)) : 0;
+        if (p === scene.progress) continue;
+        scene.progress = p;
+        const style = scene.panel.style;
+        style.setProperty("--travel", `${p * (p < 0 ? -6 : 44)}svh`);
+        style.setProperty("--scale", String(1 - Math.abs(p) * (p < 0 ? .04 : .12)));
+        style.setProperty("--depth", `${p * 7}%`);
+        style.setProperty("--zoom", String(1 + Math.abs(p) * .16));
+      }
     }
     const scene = scenes[active];
     if (current !== active) {
-      // A backward swipe enters at the end of a gallery.
-      if (scene.gallery)
-        scene.gallery.show(current < active ? 0 : scene.gallery.last, true);
       current = active;
+      onChange(scene.section.id);
     }
     stage.toggleAttribute(
       "data-gallery",
       !!scene.gallery && scene.height <= viewport + 1,
     );
-    onChange(scene.section.id);
+  }
+
+  function scheduleDraw() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      draw();
+    });
   }
 
   function measure() {
@@ -66,14 +80,13 @@ export function setupMobileScroll(
       scene.height = scene.section.offsetHeight;
       scene.start = scene.section.offsetTop;
       scene.gallery?.measure();
-      scene.previous = NaN;
     }
-    draw();
     alignGallery();
   }
 
   // Font loading and rotation can leave a stale snap position after reflow.
   function alignGallery() {
+    draw();
     const { start } = scenes[current];
     const error = Math.abs(stage.scrollTop - start);
     if (stage.hasAttribute("data-gallery") && error >= 1 && error < 24) {
@@ -105,7 +118,7 @@ export function setupMobileScroll(
   for (const scene of scenes) observer.observe(scene.section);
   const controller = new AbortController();
   const { signal } = controller;
-  stage.addEventListener("scroll", draw, { passive: true, signal });
+  stage.addEventListener("scroll", scheduleDraw, { passive: true, signal });
   stage.addEventListener("scrollend", alignGallery, { signal });
   bindGestures(stage, () => scenes[current], step, signal);
   motion.addEventListener("change", measure, { signal });
@@ -127,11 +140,14 @@ export function setupMobileScroll(
   function dispose() {
     controller.abort();
     observer.disconnect();
+    cancelAnimationFrame(frame);
     delete stage.dataset.enhanced;
     delete stage.dataset.gallery;
-    for (const { panel, gallery } of scenes) {
-      panel.removeAttribute("style");
+    for (const { gallery, panel } of scenes) {
       gallery?.dispose();
+      if (!nativeParallax)
+        for (const name of ["--travel", "--scale", "--depth", "--zoom"])
+          panel.style.removeProperty(name);
     }
   }
   async function jumpTo(section: HTMLElement) {

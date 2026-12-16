@@ -1,0 +1,67 @@
+/* The section defines both the snap point and a stationary clipping boundary.
+   Its content recedes behind the incoming scene, with artwork further back. */
+@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+  .frame > main > section {
+    overflow: clip;
+    view-timeline-name: --scene;
+  }
+
+  .panel {
+    transform: translate3d(0, var(--travel, 0px), 0) scale(var(--scale, 1));
+  }
+  .panel :is(.about-portrait, .preview) img {
+    transform: translate3d(0, var(--depth, 0%), 0) scale(var(--zoom, 1));
+    transition: none;
+  }
+
+  /* Keep the measured card still. Its layers move inside the card so they
+     can't change the track width or cover a neighbouring link. */
+  .track > article {
+    overflow: clip;
+    view-timeline: --card inline;
+  }
+  .track > article > * {
+    --distance: 9%;
+    --recession: .06;
+    transform: translate3d(calc(var(--offset, 0) * var(--distance)), 0, 0)
+      scale(calc(1 - var(--away, 0) * var(--recession)));
+  }
+  .track > article > :is(.preview, .tags) {
+    --distance: 28%;
+    --recession: .14;
+  }
+
+  @supports (animation-timeline: --scene) and (animation-range: entry 0% exit 100%) {
+    .panel, .panel :is(.about-portrait, .preview) img {
+      animation: scene-depth auto linear both;
+      animation-timeline: --scene;
+    }
+    .panel :is(.about-portrait, .preview) img { animation-name: artwork-depth; }
+    .track > article > * {
+      animation: card-depth auto linear both;
+      animation-timeline: --card;
+    }
+  }
+}
+
+@keyframes card-depth {
+  entry 0% {
+    transform: translate3d(calc(-1 * var(--distance)), 0, 0) scale(calc(1 - var(--recession)));
+  }
+  entry 100%, exit 0% { transform: translate3d(0, 0, 0) scale(1); }
+  exit 100% {
+    transform: translate3d(var(--distance), 0, 0) scale(calc(1 - var(--recession)));
+  }
+}
+
+@keyframes scene-depth {
+  entry 0% { transform: translate3d(0, 6svh, 0) scale(.96); }
+  entry 100%, exit 0% { transform: translate3d(0, 0, 0) scale(1); }
+  exit 100% { transform: translate3d(0, 44svh, 0) scale(.88); }
+}
+
+@keyframes artwork-depth {
+  entry 0% { transform: translate3d(0, -7%, 0) scale(1.16); }
+  entry 100%, exit 0% { transform: translate3d(0, 0, 0) scale(1); }
+  exit 100% { transform: translate3d(0, 7%, 0) scale(1.16); }
+}

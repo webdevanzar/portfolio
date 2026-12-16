@@ -1,0 +1,111 @@
+.about {
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  text-align: center;
+  min-height: 560px;
+  overflow: clip;
+}
+
+.about-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+}
+
+.about-portrait img {
+  filter: grayscale(1) contrast(1.15);
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.about-copy {
+  max-width: 640px;
+  margin-inline: auto;
+  gap: 12px;
+  color: #dedce3;
+  font: 400 17px/1.65 var(--orbitron), sans-serif;
+  letter-spacing: .045em;
+  text-wrap: balance;
+  text-shadow: 0 1px 5px #10101699;
+}
+
+.about-copy h2 {
+  font: 700 56px/1.1 var(--orbitron), sans-serif;
+  letter-spacing: -.035em;
+  color: white;
+}
+
+.about-copy strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+@media (width < 768px) {
+  #about { margin-inline: -16px; }
+  .panel.about { min-height: 100%; padding: 32px clamp(18px, 6vw, 32px) 12px; }
+  .about-portrait {
+    top: 28%;
+    mask-image: linear-gradient(black 88%, transparent 100%);
+  }
+  .about-portrait img {
+    object-fit: cover;
+    object-position: 67% top;
+  }
+  .about-copy {
+    max-width: 440px;
+    font-size: clamp(13px, 3.65vw, 17px);
+    line-height: 1.55;
+    letter-spacing: .085em;
+    gap: 10px;
+  }
+  .about-copy h2 { font-size: clamp(36px, 10.8vw, 52px); }
+}
+
+@media (width < 768px) and (max-height: 560px) {
+  .panel.about { padding-block: 8px; }
+  .about-portrait { top: 0; }
+  .about-portrait img { object-fit: contain; object-position: center; }
+  .about-copy { font-size: 12px; line-height: 1.4; gap: 6px; max-width: 550px; }
+  .about-copy h2 { font-size: 30px; }
+}
+
+/* The fixed frame follows the selected scene without resizing the scroller. */
+@media (width < 768px) {
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(to right, #ffffff06 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(to bottom, #ffffff06 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(to right, #212121 50%, #1d1d2b 50%);
+    opacity: 0;
+    transition: opacity .45s var(--ease);
+  }
+
+  .frame:has(#menu a[href="#about"][aria-current]) {
+    &::after { opacity: 1; }
+    & .edge > div {
+      font: 400 clamp(10px, 2.9vw, 13px)/16px var(--orbitron), sans-serif;
+      letter-spacing: .025em;
+      text-transform: none;
+    }
+    & .edge small { color: var(--cream); }
+    & .menu-toggle { color: var(--cream); }
+  }
+}
+
+@media (width < 768px) and (height > 650px) {
+  .frame:has(#menu a[href="#about"][aria-current]) {
+    & .menu-toggle { transform: translateY(-7svh) scale(1.12); }
+    & #menu {
+      bottom: calc(96px + 7svh);
+      max-height: calc(100dvh - 7svh - 116px);
+    }
+  }
+}

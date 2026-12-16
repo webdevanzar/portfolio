@@ -1,0 +1,120 @@
+.experience {
+  gap: clamp(28px, 5svh, 52px);
+}
+
+.statement {
+  font: 600 clamp(25px, 7.8vw, 40px)/1.06 var(--display);
+  letter-spacing: -.012em;
+}
+.statement span { display: block; color: var(--accent); }
+
+.employment {
+  display: grid;
+  gap: 16px;
+}
+
+.employment-period {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.employment-period span:first-child { color: var(--accent); }
+.employment-period span:last-child { order: 1; }
+.employment-period::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--line));
+  transform-origin: left;
+}
+
+.employment h3 {
+  font-size: clamp(25px, 6.8vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.employment header p {
+  margin-top: 3px;
+  font: 600 15px/1.4 var(--display);
+  color: var(--accent);
+}
+.employment header span { color: var(--muted); font-weight: 400; }
+.employment > p { font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+
+.employment .tags {
+  --spacing: clamp(9px, 10vw - 23px, 18px);
+  gap: 4px var(--spacing);
+  color: var(--muted);
+  letter-spacing: .02em;
+  line-height: 20px;
+}
+.employment .tags li {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+@media (width >= 768px) {
+  .experience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: start;
+    padding-block: 48px;
+  }
+  .statement { font-size: clamp(29px, 3.45vw, 48px); }
+  .employment .tags { font-size: 13px; }
+}
+
+@media (width < 768px) {
+  .experience { width: min(100%, 480px); margin-inline: auto; }
+  .employment .tags {
+    overflow: clip;
+    font-size: clamp(10px, 3.125vw, 12px);
+  }
+  .employment .tags li + li::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto calc(var(--spacing) / -2);
+    width: 2px;
+    height: 2px;
+    background: var(--cream);
+    border-radius: 50%;
+  }
+}
+
+@media (width < 360px), (height < 580px) and (width < 768px) {
+  .employment { gap: 10px; }
+  .employment > p, .employment header p { font-size: 13px; }
+}
+
+@media (480px <= width < 768px) and (height <= 520px) {
+  .experience { width: 100%; gap: 12px; padding-block: 4px; }
+  .statement { font-size: 22px; }
+  .statement span { display: inline; margin-left: .25em; }
+  .employment { gap: 6px; }
+  .employment h3 { font-size: 20px; }
+  .employment > p { line-height: 1.35; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: --scene) and (animation-range: entry 0% entry 100%) {
+    #experience { view-timeline-name: --scene; }
+    .employment-period::after {
+      animation: draw-period auto var(--ease) both;
+      animation-timeline: --scene;
+      animation-range: entry 35% entry 98%;
+    }
+    .employment {
+      animation: settle-role auto linear both;
+      animation-timeline: --scene;
+      animation-range: entry 25% entry 100%;
+    }
+  }
+}
+
+@keyframes draw-period { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes settle-role { from { transform: translateY(32px); } to { transform: translateY(0); } }

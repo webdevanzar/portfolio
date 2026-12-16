@@ -1,6 +1,9 @@
 const clamp = (v: number, max: number) => Math.max(0, Math.min(v, max));
 
-export function createGallery(track: HTMLElement) {
+export function createGallery(track: HTMLElement, nativeParallax: boolean) {
+  const fallbackCards = nativeParallax
+    ? []
+    : Array.from(track.querySelectorAll<HTMLElement>(":scope > article"));
   const button = track.parentElement!.querySelector<HTMLButtonElement>(
     "[data-gallery-next]",
   )!;
@@ -32,8 +35,14 @@ export function createGallery(track: HTMLElement) {
   }
 
   function progress() {
-    if (width)
-      button.style.setProperty("--index", String(track.scrollLeft / width));
+    if (!width) return;
+    const position = track.scrollLeft / width;
+    button.style.setProperty("--index", String(position));
+    for (const [i, card] of fallbackCards.entries()) {
+      const offset = Math.max(-1, Math.min(1, position - i));
+      card.style.setProperty("--offset", String(offset));
+      card.style.setProperty("--away", String(Math.abs(offset)));
+    }
   }
   function focusCard(event: FocusEvent) {
     const card = (event.target as Element).closest("article");
@@ -58,7 +67,10 @@ export function createGallery(track: HTMLElement) {
       return width;
     },
     measure() {
-      width = last > 0 ? (track.scrollWidth - track.clientWidth) / last : 0;
+      const measuredWidth =
+        last > 0 ? (track.scrollWidth - track.clientWidth) / last : 0;
+      if (measuredWidth === width) return;
+      width = measuredWidth;
       show(index, true);
       progress();
     },
@@ -66,6 +78,10 @@ export function createGallery(track: HTMLElement) {
       track.removeEventListener("scroll", progress);
       track.removeEventListener("focusin", focusCard);
       button.removeAttribute("style");
+      for (const card of fallbackCards) {
+        card.style.removeProperty("--offset");
+        card.style.removeProperty("--away");
+      }
     },
   };
 }

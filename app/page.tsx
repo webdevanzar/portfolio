@@ -1,3 +1,4 @@
+import localFont from "next/font/local";
 import { SocialLinks } from "@/app/_components/SocialLinks";
 import { Navigation } from "./_portfolio/Navigation";
 import { Hero } from "./_portfolio/sections/Hero";
@@ -8,10 +9,18 @@ import { Skills } from "./_portfolio/sections/Skills";
 import { Contact } from "./_portfolio/sections/Contact";
 import "./_portfolio/portfolio.css";
 import "./_portfolio/mobile/mobile.css";
+import "./_portfolio/sections/about.css";
+import "./_portfolio/sections/experience.css";
+
+const orbitron = localFont({
+  src: "./fonts/orbitron.woff2",
+  weight: "400 900",
+  variable: "--orbitron",
+});
 
 export default function Home() {
   return (
-    <div className="frame">
+    <div className={`frame ${orbitron.variable}`}>
       <header className="edge mono">
         <div>
           <span>Anzar.sh</span>

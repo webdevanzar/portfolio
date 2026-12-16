@@ -5,12 +5,23 @@ import { Scene } from "../Scene";
 export function Hero() {
   return (
     <Scene id="home">
-      <p className="intro">Hi, I am</p>
-      <h1>Anzar Shah</h1>
+      <div className="hero-title">
+        <p className="intro">Hi, I’m</p>
+        <h1 aria-label="Anzar Shah">
+          {Array.from("Anzar Shah", (letter, index) => (
+            <span
+              aria-hidden="true"
+              key={index}
+              style={{ animationDelay: `${index * 38}ms` }}
+            >
+              {letter}
+            </span>
+          ))}
+        </h1>
+      </div>
       <p className="role">
         <span>Backend Developer</span>
-        <span className="desktop-only"> • </span>
-        <Icon name="verified" size={14} />
+        <span aria-hidden="true">·</span>
         <span>Full Stack Developer</span>
       </p>
       <p className="summary">
