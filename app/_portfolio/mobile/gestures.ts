@@ -36,10 +36,6 @@ export function bindGestures(
     if (!drag.axis) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
       drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-      if (drag.axis === "y" && !stage.hasAttribute("data-gallery")) {
-        drag = null;
-        return;
-      }
       stage.setPointerCapture(event.pointerId);
       // If the previous card is still settling, continue from what is visible.
       drag.startLeft = gallery.track.scrollLeft;
@@ -66,7 +62,11 @@ export function bindGestures(
     step(Math.sign(delta), horizontal);
   }
   function click(event: MouseEvent) {
-    if ((event.target as Element).closest("[data-gallery-next]")) step(1);
+    if ((event.target as Element).closest("[data-gallery-next]")) {
+      const gallery = activeScene().gallery;
+      if (gallery && gallery.index < gallery.last) gallery.show(gallery.index + 1);
+      else step(1);
+    }
   }
   function key(event: KeyboardEvent) {
     if (
@@ -105,7 +105,7 @@ export function bindGestures(
     const scene = activeScene();
     if (
       (horizontal && !scene.gallery) ||
-      (!horizontal && scene.height > stage.clientHeight + 1)
+      (!scene.gallery && scene.height > stage.clientHeight + 1)
     )
       return;
     const delta = horizontal ? event.deltaX : event.deltaY;

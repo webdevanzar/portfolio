@@ -49,6 +49,31 @@
 }
 .socials { margin-top: 4px; }
 .actions { gap: 16px; margin-top: 8px; }
+.actions .pill {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.ripple-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.ripple {
+  position: absolute;
+  width: 230%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  background: radial-gradient(circle, #ffffff18 12%, #c8bfff50 36%, #ffffff99 44%, transparent 50%);
+}
+.primary .ripple {
+  background: radial-gradient(circle, #fff4 10%, #907ffc55 35%, #fffc 44%, transparent 50%);
+}
 .pill, .socials a, .dock, .menu-toggle { border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
 .socials a { width: 40px; height: 40px; }
 .pill { color: var(--text); padding: 8px 24px; }

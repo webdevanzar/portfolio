@@ -6,21 +6,27 @@ export function Experience() {
   return (
     <Scene id="experience">
       <h2 className="statement">
-        Backend first.
-        <span>Full-stack when needed.</span>
+        Full Stack{" "}
+        <span>Engineer</span>
       </h2>
       <article className="employment">
         <div className="employment-period mono">
           <span>Experience</span>
-          <span><time dateTime="2025-05">May 2025</time> — Present</span>
+          <span><time dateTime="2025-04">Apr 2025</time> — Present</span>
         </div>
         <header>
           <h3>Origa Networks</h3>
-          <p>Full Stack Developer <span>· Ernakulam, India</span></p>
+          <p>Full-time · On-site</p>
+          <span>Malappuram, Kerala, India</span>
         </header>
         <p>
-          I build the APIs and databases behind our SaaS products. I also work
-          on the interfaces people use to manage their day-to-day tasks.
+          I work on business management systems, e-commerce platforms and
+          WhatsApp Business tools, from design through deployment.
+        </p>
+        <p>
+          I build interfaces and APIs, design databases, connect third-party
+          services and automate workflows. I also maintain production
+          infrastructure to keep applications fast and reliable as they grow.
         </p>
         <Tags items={experience} compact={mobileExperience} />
       </article>

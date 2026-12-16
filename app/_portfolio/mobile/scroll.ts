@@ -60,10 +60,7 @@ export function setupMobileScroll(
       current = active;
       onChange(scene.section.id);
     }
-    stage.toggleAttribute(
-      "data-gallery",
-      !!scene.gallery && scene.height <= viewport + 1,
-    );
+    stage.toggleAttribute("data-gallery", !!scene.gallery);
   }
 
   function scheduleDraw() {
@@ -87,18 +84,27 @@ export function setupMobileScroll(
   // Font loading and rotation can leave a stale snap position after reflow.
   function alignGallery() {
     draw();
-    const { start } = scenes[current];
+    const { start, gallery, height } = scenes[current];
     const error = Math.abs(stage.scrollTop - start);
-    if (stage.hasAttribute("data-gallery") && error >= 1 && error < 24) {
+    if (gallery && height <= viewport + 1 && error >= 1 && error < 24) {
       stage.scrollTo({ top: start, behavior: "instant" });
     }
   }
 
-  // While a gallery is active, only its horizontal scroll position changes.
-  // A separate gesture at either boundary returns control to the vertical page.
   function step(direction: number, horizontal = false) {
-    const { gallery } = scenes[current];
+    const { gallery, start, height } = scenes[current];
     if (gallery) {
+      // Keep oversized cards readable without letting native scroll skip slides.
+      if (!horizontal && height > viewport + 1) {
+        const edge = direction > 0 ? start + height - viewport : start;
+        const remaining = (edge - stage.scrollTop) * direction;
+        if (remaining > 1 && (direction > 0 || gallery.index === 0)) {
+          stage.scrollTo({
+            top: stage.scrollTop + direction * Math.min(remaining, viewport * 0.85),
+          });
+          return;
+        }
+      }
       const next = gallery.index + direction;
       if (next >= 0 && next <= gallery.last) {
         gallery.show(next);

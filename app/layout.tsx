@@ -11,8 +11,8 @@ const orbitron = localFont({
 const lekton = localFont({ src: "./fonts/lekton.woff2", variable: "--lekton" });
 
 export const metadata: Metadata = {
-  title: `${fullName} — Backend-Focused Full Stack Developer`,
-  description: `${fullName}’s portfolio of SaaS platforms, backend systems and integrations built with Node.js, TypeScript and PostgreSQL.`,
+  title: `${fullName} — Full Stack Engineer`,
+  description: `${fullName} is a Full Stack Engineer at Origa Networks in Malappuram, Kerala. Explore his work on business management systems, e-commerce platforms and WhatsApp Business integrations.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

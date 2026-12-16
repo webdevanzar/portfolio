@@ -57,7 +57,7 @@
   .project, .project-copy { padding: 0; gap: 8px; display: flex; background: transparent; border: none; border-radius: 0; }
   .project-copy, .project-copy > p { flex: none; margin: 0; }
   .project:focus-within { outline: 1px solid var(--cream); outline-offset: -1px; }
-  .preview { border-radius: 16px; border: 1px solid var(--line); background: var(--card); aspect-ratio: 4/3; max-height: min(36dvh, max(108px, 100dvh - 464px)); }
+  .preview { border-radius: 16px; border: 1px solid var(--line); background: var(--card); aspect-ratio: 4/3; max-height: clamp(108px, 100dvh - 488px, 36dvh); }
   .projects, .contact { padding-block: 8px; }
   .technologies { order: 1; margin: 0; border: 0; padding-top: 4px; display: grid; gap: 4px; }
   .details { color: var(--text); border-bottom: 1px solid; padding-bottom: 2px; }

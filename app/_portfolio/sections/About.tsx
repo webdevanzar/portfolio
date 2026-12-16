@@ -18,13 +18,11 @@ export function About() {
       <div className="about-copy">
         <h2>About</h2>
         <p>
-          I’m a <strong>full stack developer</strong> from Kerala. I enjoy
-          working on the <strong>backend</strong>, where I design databases,
-          build APIs and connect payment services. I especially like turning
-          repetitive tasks into <strong>simple workflows</strong>.
-          <span className="desktop-only">
-            {" "}My work spans SaaS products, ERP and CRM systems.
-          </span>
+          I start by understanding what people need and figuring out
+          <strong> how the system should work</strong>. I design the database,
+          build the APIs and interface, and deploy the app. Once it’s live,
+          I <strong>monitor performance</strong> and track down what’s causing
+          errors or slowdowns.
         </p>
       </div>
     </Scene>
