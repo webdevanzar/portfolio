@@ -1,0 +1,59 @@
+/* The frame scrolls with the document on desktop. */
+.frame {
+  position: relative;
+  isolation: isolate;
+  margin: auto;
+  max-width: 1392px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: clip;
+  background: radial-gradient(#c8bfff0c 1px, transparent 1px) 0 0 / 28px 28px, var(--split);
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -96px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 920px;
+  height: 620px;
+  background: radial-gradient(circle at 50% 35%, #907ffc29, #49437114 38%, transparent 72%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(-52%, -1%); }
+  to { transform: translate(-48%, 2%) scale(1.06); }
+}
+.edge { display: flex; justify-content: space-between; padding: 24px 32px 0; text-transform: uppercase; }
+.edge > div { display: flex; flex-direction: column; }
+.edge.mono > div { font-family: var(--lekton), monospace; }
+.edge > div:last-child, .edge > div:nth-child(2) { text-align: right; }
+.edge > div > span:first-child { color: var(--dim); }
+footer.edge { align-items: end; padding: 0 32px 24px; }
+
+@media (width >= 768px) {
+  .mobile-only { display: none !important; }
+  .edge { letter-spacing: .1em; }
+}
+
+@media (width < 768px) {
+  .desktop-only, .frame::before { display: none !important; }
+  .frame {
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+    display: flex; flex-direction: column;
+    background: linear-gradient(to right,#ffffff09 1px,transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(to bottom,#ffffff09 1px,transparent 1px) 0 0 / 24px 24px, var(--split);
+  }
+  .edge { padding: 16px 16px 4px; flex-shrink: 0; }
+  .edge > div > span:first-child { color: var(--cream); }
+  .edge > div:last-child > span, header.edge > div { color: var(--text); }
+  .edge small { color: var(--dim); font-size: inherit; }
+  footer.edge { padding: 4px 16px 16px; display: grid; grid-template-columns: 1fr auto 1fr; }
+}
+
+@media (max-height:440px) and (width < 768px) {
+  .edge { padding-top: 8px; }
+  footer.edge { padding-bottom: 8px; }
+}

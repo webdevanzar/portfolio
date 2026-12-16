@@ -1,0 +1,45 @@
+import type { ReactNode } from "react";
+
+export function PortfolioFrame({
+  children,
+  navigation,
+}: {
+  children: ReactNode;
+  navigation: ReactNode;
+}) {
+  return (
+    <div className="frame">
+      <header className="edge mono">
+        <div>
+          <span>Anzar.sh</span>
+          <span>Origin: Kerala</span>
+        </div>
+        <div>
+          <span>LOGIC OVER NOISE</span>
+          <span>QUALITY OVER HYPE</span>
+        </div>
+      </header>
+      {children}
+      <footer className="edge mono">
+        <div>
+          <span>Local Time</span>
+          <span className="desktop-only">India / IST</span>
+          <span className="mobile-only">India · IST</span>
+        </div>
+        {navigation}
+        <div className="desktop-only">
+          <span>Status: Available</span>
+          <span>Mode: Build</span>
+        </div>
+        <div className="mobile-only">
+          <span>
+            Status <small>- Open</small>
+          </span>
+          <span>
+            Mode <small>- Build</small>
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

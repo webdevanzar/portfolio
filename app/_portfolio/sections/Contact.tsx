@@ -1,5 +1,4 @@
-import { email, profiles } from "@/app/_data/profile";
-import Image from "next/image";
+import { email, fullName, profiles } from "@/app/_data/profile";
 import { ContactForm } from "../ContactForm";
 import { Scene } from "../Scene";
 
@@ -14,18 +13,8 @@ export function Contact() {
         <span>reliable.</span>
       </h2>
       <div className="contact-info">
-        <Image
-          className="mobile-only"
-          src="/images/mark.svg"
-          width={40}
-          height={40}
-          alt=""
-        />
-        <div>
-          <h3 className="desktop-only">Muhammed Anzar Shah A</h3>
-          <h3 className="mobile-only">Anzar Shah</h3>
-          <a href={`mailto:${email}`}>{email}</a>
-        </div>
+        <h3>{fullName}</h3>
+        <a href={`mailto:${email}`}>{email}</a>
       </div>
       <div className="profile-links desktop-only">
         {profiles.map(({ name, url }) => (

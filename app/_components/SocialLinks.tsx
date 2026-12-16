@@ -1,5 +1,5 @@
 import { Icon } from "@/app/_components/Icon";
-import { email, profiles } from "@/app/_data/profile";
+import { email, fullName, profiles } from "@/app/_data/profile";
 export function SocialLinks() {
   return (
     <div className="socials">
@@ -14,7 +14,7 @@ export function SocialLinks() {
           <Icon name={name} />
         </a>
       ))}
-      <a href={`mailto:${email}`} aria-label="Email Anzar Shah">
+      <a href={`mailto:${email}`} aria-label={`Email ${fullName}`}>
         <Icon name="mail" size={18} />
       </a>
     </div>

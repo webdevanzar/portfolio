@@ -1,3 +1,4 @@
+export const fullName = "Muhammed Anzar Shah";
 export const email = "anzarsha3240@gmail.com";
 
 export const profiles = [

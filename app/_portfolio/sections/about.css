@@ -90,12 +90,6 @@
 
   .frame:has(#menu a[href="#about"][aria-current]) {
     &::after { opacity: 1; }
-    & .edge > div {
-      font: 400 clamp(10px, 2.9vw, 13px)/16px var(--orbitron), sans-serif;
-      letter-spacing: .025em;
-      text-transform: none;
-    }
-    & .edge small { color: var(--cream); }
     & .menu-toggle { color: var(--cream); }
   }
 }

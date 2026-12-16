@@ -1,15 +1,18 @@
 import Image from "next/image";
 import { Scene } from "../Scene";
+import portrait from "./anzar-laptop.webp";
 
 export function About() {
   return (
     <Scene id="about">
       <div className="about-portrait">
         <Image
-          src="/images/anzar-laptop.png"
+          src={portrait}
           alt=""
           fill
-          sizes="(max-width: 767px) 100vw, 900px"
+          preload
+          placeholder="blur"
+          unoptimized
         />
       </div>
       <div className="about-copy">

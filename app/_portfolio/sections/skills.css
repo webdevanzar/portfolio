@@ -1,0 +1,105 @@
+.panel.skills {
+  gap: clamp(24px, 4svh, 42px);
+}
+.skills article h3, .education h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--accent);
+  font: 600 18px/1.35 var(--display);
+  letter-spacing: 0;
+}
+.skills article h3::after, .education h3::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, var(--accent), var(--line));
+}
+.skill-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.skill-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.skill-list li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex: none;
+  transform: translateY(-.16em) rotate(45deg);
+  background: var(--accent);
+}
+.degrees {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.degrees > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.degrees > div > div:last-child {
+  display: grid;
+  align-content: start;
+  text-align: right;
+  flex: none;
+}
+.degrees h4 { font-size: 15px; }
+.degrees .mono {
+  font: 400 13px/24px var(--lekton), monospace;
+  color: var(--text);
+}
+
+@media (width >= 768px) {
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 5%;
+  }
+  .skills-grid article:last-child { grid-column: span 2; }
+  .skills-grid article:last-child .skill-list,
+  .degrees { grid-template-columns: 1fr 1fr; column-gap: 8%; }
+}
+
+@media (width < 768px) {
+  .panel.skills { width: min(100%, 480px); margin-inline: auto; }
+  .skills article h3, .education h3 { font-size: clamp(15px, 4vw, 18px); }
+  .skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 8px;
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  .skill-list li { gap: 8px; }
+  .degrees { font-size: clamp(10px, 2.8vw, 12px); }
+  .degrees h4 { font-size: 13px; }
+}
+
+@media (width < 768px) and (height < 680px) {
+  .panel.skills { gap: 14px; padding-block: 6px; }
+  .skill-list, .degrees { margin-top: 12px; row-gap: 9px; }
+}
+
+@media (480px <= width < 768px) and (height <= 520px) {
+  .panel.skills {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 6px 18px;
+    align-content: center;
+  }
+  .skills .gallery-heading { grid-column: span 2; }
+  .skills article h3, .education h3 { font-size: 13px; gap: 6px; }
+  .skill-list, .degrees { margin-top: 8px; row-gap: 6px; font-size: 10px; }
+  .skill-list li { gap: 5px; }
+  .degrees h4, .degrees .mono { font-size: 11px; line-height: 16px; }
+  .degrees > div { gap: 4px; }
+}

@@ -1,13 +1,14 @@
-import { Tags } from "@/app/_components/Tags";
 import { Gallery } from "../Gallery";
 import { skills, mobileSkills } from "@/app/_data/profile";
 import { Scene } from "../Scene";
 
-function SkillCards({ groups }: { groups: Record<string, string[]> }) {
+function SkillGroups({ groups }: { groups: Record<string, string[]> }) {
   return Object.entries(groups).map(([name, items]) => (
     <article key={name}>
       <h3>{name}</h3>
-      <Tags items={items} />
+      <ul className="skill-list">
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
     </article>
   ));
 }
@@ -16,23 +17,17 @@ export function Skills() {
   return (
     <Scene id="skills">
       <Gallery title="Tech Stack" count={Object.keys(mobileSkills).length}>
-        <SkillCards groups={mobileSkills} />
+        <SkillGroups groups={mobileSkills} />
       </Gallery>
       <div className="desktop-only skills-grid">
-        <SkillCards groups={skills} />
+        <SkillGroups groups={skills} />
       </div>
       <div className="education">
         <h3>Education</h3>
-        <p className="mobile-only">
-          BCA · ISS Arts &amp; Science College (2023–2026 · CGPA 7.6)
-        </p>
-        <p className="mobile-only">
-          Higher Secondary · GHSS Vettathur (2021–2023 · 81%)
-        </p>
-        <div className="desktop-only degrees">
+        <div className="degrees">
           <div>
             <div>
-              <h4>Bachelor of Computer Application</h4>ISS Arts and Science
+              <h4><span className="desktop-only">Bachelor of Computer Application</span><span className="mobile-only">BCA</span></h4>ISS Arts and Science
               College
             </div>
             <div>
@@ -41,7 +36,7 @@ export function Skills() {
           </div>
           <div>
             <div>
-              <h4>Higher Secondary Education</h4>GHSS Vettathur
+              <h4>Higher Secondary<span className="desktop-only"> Education</span></h4>GHSS Vettathur
             </div>
             <div>
               <span className="mono">2021 — 2023</span>81%

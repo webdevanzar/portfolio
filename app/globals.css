@@ -1,4 +1,5 @@
 @import "tailwindcss/preflight";
+@import "./_components/frame.css";
 
 :root {
   color-scheme: dark;
@@ -13,14 +14,14 @@
   --accent: var(--primary);
   --cream: #ece9c5;
   --split: linear-gradient(to right, #1a182b 50%, #1b1b1d 50%);
-  --display: var(--blinker), sans-serif;
-  --code: var(--lekton), monospace;
+  --display: var(--orbitron), sans-serif;
+  --code: var(--display);
   --ease: cubic-bezier(.2,0,0,1);
   background: var(--canvas);
 }
 
 html, main, .track { scroll-behavior: smooth; }
-body { padding: 24px; color: var(--muted); font-size: 15px; line-height: 24px; -webkit-font-smoothing: antialiased; }
+body { padding: 24px; color: var(--muted); font: 400 15px/24px var(--display); -webkit-font-smoothing: antialiased; }
 ::selection { color: #100048; background: #907ffc; }
 button, a { cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
