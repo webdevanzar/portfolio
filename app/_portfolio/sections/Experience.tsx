@@ -1,10 +1,11 @@
 import { Tags } from "@/app/_components/Tags";
 import { experience, mobileExperience } from "@/app/_data/profile";
 import { Scene } from "../Scene";
+import { WorkHistory } from "../desktop/Profile";
 
 export function Experience() {
   return (
-    <Scene id="experience">
+    <Scene id="experience" desktop={<WorkHistory />}>
       <h2 className="statement">
         Full Stack{" "}
         <span>Engineer</span>

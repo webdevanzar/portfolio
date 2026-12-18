@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { setupMobileScroll } from "./mobile/scroll";
 import { MenuRail } from "./mobile/MenuRail";
+import { Dock } from "./desktop/Dock";
+import { setupDesktopScroll } from "./desktop/scroll";
 
 const sections = [
   ["home", "Home"],
@@ -21,24 +23,29 @@ export function Navigation({ children }: { children: ReactNode }) {
     null,
   );
 
+  useEffect(setupDesktopScroll, []);
+
   useEffect(() => {
     const stage = document.querySelector<HTMLElement>(".frame > .stages")!;
     const targets = sections.map(([id]) => document.getElementById(id)!);
     const phone = matchMedia("(width < 768px)");
-    let offsets: number[] = [];
+    let offsets: { top: number; id: string }[] = [];
     let bottom = 0;
     function update() {
       const y = window.scrollY;
       let index = 0;
-      while (index < offsets.length - 1 && y >= offsets[index + 1]) index++;
-      setActive(y >= bottom ? "contact" : targets[index].id);
+      while (index < offsets.length - 1 && y >= offsets[index + 1].top) index++;
+      setActive(y >= bottom ? "contact" : offsets[index].id);
     }
     function measure() {
       if (phone.matches) return;
       const { scrollY, innerHeight } = window;
-      offsets = targets.map(target =>
-        target.getBoundingClientRect().top + scrollY - innerHeight * 0.45
-      );
+      // Desktop puts the project grid after the résumé. Keep mobile's
+      // gesture order intact when measuring the desktop layout.
+      offsets = targets.map(target => ({
+        top: target.getBoundingClientRect().top + scrollY - innerHeight * .3,
+        id: target.id,
+      })).sort((a, b) => a.top - b.top);
       bottom = document.documentElement.scrollHeight - innerHeight - 2;
       update();
     }
@@ -76,25 +83,22 @@ export function Navigation({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  function links(mobile: boolean) {
-    const current =
-      !mobile && ["experience", "skills"].includes(active) ? "about" : active;
+  function mobileLinks() {
     return sections.map(([id, label]) => {
-      if (!mobile && ["experience", "skills"].includes(id)) return null;
       return (
         <a
           key={id}
           href={`#${id}`}
-          aria-current={id === current ? "location" : undefined}
+          aria-current={id === active ? "location" : undefined}
           onClick={(event) => {
-            if (!mobile || event.ctrlKey || event.metaKey || event.shiftKey)
+            if (event.ctrlKey || event.metaKey || event.shiftKey)
               return;
             event.preventDefault();
             menu.current?.hidePopover();
             void mobileScroll.current?.jumpTo(document.getElementById(id)!);
           }}
         >
-          {mobile ? <span>{label}</span> : label}
+          <span>{label}</span>
         </a>
       );
     });
@@ -102,9 +106,7 @@ export function Navigation({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <nav className="dock" aria-label="Primary sections">
-        {links(false)}
-      </nav>
+      <Dock active={active} />
       <button
         ref={toggle}
         type="button"
@@ -119,7 +121,7 @@ export function Navigation({ children }: { children: ReactNode }) {
         <span className="menu-glyph" aria-hidden="true" />
       </button>
       <nav id="menu" ref={menu} popover="auto" aria-label="Mobile sections">
-        <MenuRail>{links(true)}</MenuRail>
+        <MenuRail>{mobileLinks()}</MenuRail>
         <MenuRail horizontal>{children}</MenuRail>
       </nav>
     </>

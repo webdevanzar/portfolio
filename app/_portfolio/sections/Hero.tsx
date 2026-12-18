@@ -3,10 +3,11 @@ import { SocialLinks } from "@/app/_components/SocialLinks";
 import { Scene } from "../Scene";
 import { fullName } from "@/app/_data/profile";
 import { Icon } from "@/app/_components/Icon";
+import { Introduction } from "../desktop/Profile";
 
 export function Hero() {
   return (
-    <Scene id="home">
+    <Scene id="home" desktop={<Introduction />}>
       <div className="hero-title">
         <p className="intro">Hi, I’m</p>
         <h1 aria-label={fullName}>

@@ -2,6 +2,7 @@ import { getImageProps } from "next/image";
 import { Portrait } from "./Portrait";
 import { Scene } from "../Scene";
 import portrait from "./anzar-laptop.webp";
+import { Expertise } from "../desktop/Profile";
 
 export function About() {
   const { props } = getImageProps({
@@ -13,7 +14,7 @@ export function About() {
     unoptimized: true,
   });
   return (
-    <Scene id="about">
+    <Scene id="about" desktop={<Expertise />}>
       <div className="about-portrait">
         <Portrait {...props} />
       </div>

@@ -12,6 +12,7 @@ import "./_portfolio/mobile/mobile.css";
 import "./_portfolio/sections/about.css";
 import "./_portfolio/sections/experience.css";
 import "./_portfolio/sections/skills.css";
+import "./_portfolio/desktop/desktop.css";
 
 export default function Home() {
   return (

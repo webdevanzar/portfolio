@@ -19,9 +19,9 @@ export function Skills() {
       <Gallery title="Tech Stack" count={Object.keys(mobileSkills).length}>
         <SkillGroups groups={mobileSkills} />
       </Gallery>
-      <div className="desktop-only skills-grid">
-        <SkillGroups groups={skills} />
-      </div>
+      <ul className="desktop-only tool-list">
+        {Object.values(skills).flat().map(item => <li key={item}>{item}</li>)}
+      </ul>
       <div className="education">
         <h3>Education</h3>
         <div className="degrees">
