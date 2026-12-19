@@ -1,10 +1,24 @@
 ﻿import { experience, fullName, skills } from "@/app/_data/profile";
 
+import type { CSSProperties } from "react";
+
+const greeting = "HI! I'M ANZARSHAH";
+
 export function Introduction() {
   return (
     <header className="identity">
       <div>
-        <h1>Hi! I’m <span>Anzar</span></h1>
+        <h1 aria-label={greeting}>
+          {greeting.split(" ").map((word) => (
+            <span key={word} aria-hidden="true" style={{ "--last": word.length - 1 } as CSSProperties}>
+              {Array.from(word, (letter, index) => (
+                <span key={index} style={{ "--index": index } as CSSProperties}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </h1>
         <p>
           I’m a full stack engineer based in Kerala, India. I build web apps
           and APIs that help businesses manage orders, take payments and

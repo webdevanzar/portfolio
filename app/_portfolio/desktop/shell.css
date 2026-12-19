@@ -1,0 +1,82 @@
+@font-face {
+  font-family: "Desktop Sans";
+  src: url("./dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@media (width >= 768px) {
+  /* Cached routes remain mounted with display:none during navigation. */
+  body:has(:is(.stages, main[data-project], main[data-project-pending]):not([style*="display: none"])) {
+    --display: "Desktop Sans", Arial, sans-serif;
+    --code: var(--lekton), monospace;
+    --accent: var(--cream);
+    --line: #d9d5ef26;
+    --subtle: #b5b1c3;
+    padding: 0;
+    font: 400 16px/1.55 var(--display);
+    letter-spacing: -.012em;
+
+    .frame {
+      max-width: none;
+      border: 0;
+      border-radius: 0;
+      background: var(--split);
+    }
+    /* The content sits between a fine distant field and a sparse foreground. */
+    .frame::before {
+      content: "";
+      position: fixed;
+      inset: -13vh -6vw;
+      width: auto;
+      height: auto;
+      z-index: -1;
+      pointer-events: none;
+      transform: none;
+      animation: none;
+      background: url("./stars-far.svg");
+      opacity: .78;
+      @media (prefers-reduced-motion: no-preference) {
+        --drift: star-drift var(--speed, 34s) ease-in-out infinite alternate;
+        animation: var(--drift);
+        @supports (animation-timeline: scroll()) {
+          animation: star-depth auto linear both, var(--drift);
+          animation-timeline: scroll(root), auto;
+        }
+      }
+    }
+    .particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      @media (prefers-reduced-motion: reduce) {
+        background: url("./stars-near.svg") center;
+        opacity: .67;
+      }
+    }
+    .frame > header.edge { display: none; }
+  }
+  :is(.stages, main[data-project]) + footer.edge > div { display: none; }
+  :is(.stages, main[data-project]) + footer.edge { padding: 0; }
+  .frame > main[data-project-pending] { min-height: 100svh; }
+  .frame:has([data-project-pending]) .project-loader {
+    transition-delay: 0s;
+    background: #101019a6;
+    backdrop-filter: blur(9px);
+  }
+  .frame:has([data-project-pending]) .project-loader::after {
+    animation-duration: .85s;
+  }
+}
+
+@keyframes star-drift {
+  from { transform: rotate(var(--turn, 1deg)) scale(1.04); }
+  to { transform: rotate(calc(-1 * var(--turn, 1deg))) scale(1.09); }
+}
+@keyframes star-depth {
+  from { translate: 0 var(--depth, 3vh); }
+  to { translate: 0 calc(-1 * var(--depth, 3vh)); }
+}

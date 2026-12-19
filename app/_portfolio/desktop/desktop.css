@@ -1,69 +1,4 @@
-@font-face {
-  font-family: "Desktop Sans";
-  src: url("./dm-sans.woff2") format("woff2");
-  font-weight: 100 1000;
-  font-display: swap;
-}
-
 @media (width >= 768px) {
-  /* Cached routes remain mounted with display:none during navigation. */
-  body:has(.stages:not([style*="display: none"])) {
-    --display: "Desktop Sans", Arial, sans-serif;
-    --code: var(--lekton), monospace;
-    --accent: var(--cream);
-    --line: #d9d5ef26;
-    --subtle: #b5b1c3;
-    padding: 0;
-    font: 400 16px/1.55 var(--display);
-    letter-spacing: -.012em;
-
-    .frame {
-      max-width: none;
-      border: 0;
-      border-radius: 0;
-      background: var(--split);
-    }
-    /* The content sits between a fine distant field and a sparse foreground. */
-    .frame::before, .frame::after {
-      content: "";
-      position: fixed;
-      inset: -13vh -6vw;
-      width: auto;
-      height: auto;
-      z-index: -1;
-      pointer-events: none;
-      transform: none;
-      animation: none;
-      background: url("./stars-far.svg");
-      opacity: .78;
-      @media (prefers-reduced-motion: no-preference) {
-        --drift: star-drift var(--speed, 34s) ease-in-out infinite alternate;
-        animation: var(--drift);
-        @supports (animation-timeline: scroll()) {
-          animation: star-depth auto linear both, var(--drift);
-          animation-timeline: scroll(root), auto;
-        }
-      }
-    }
-    .frame::after {
-      z-index: 3;
-      background: url("./stars-near.svg") center;
-      opacity: .67;
-      mask-image: radial-gradient(ellipse, #000a 16%, black 66%);
-      --depth: 7vh;
-      --turn: -2deg;
-      --speed: 21s;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .frame::after { transition: scale .48s ease-out; }
-      .frame[data-scrolling]::after { transition-duration: .24s; }
-      .frame[data-scrolling="down"]::after { scale: 1.012; }
-      .frame[data-scrolling="up"]::after { scale: .988; }
-    }
-    .frame > header.edge { display: none; }
-  }
-  .stages + footer.edge > div { display: none; }
-  .stages + footer.edge { padding: 0; }
   .frame:not(:has([data-project-pending])) .stages ~ .project-loader { visibility: hidden; }
   .frame > .stages {
     /* Expanding a disclosure should not anchor the résumé rows below it. */
@@ -93,13 +28,43 @@
     gap: 4%;
   }
   .identity h1 {
-    font: 400 clamp(63px, 4.45vw, 76px)/1.1 Georgia, "Times New Roman", serif;
-    letter-spacing: .05em;
-    text-transform: uppercase;
+    display: flex;
+    gap: .23em;
+    font: 400 clamp(48px, 3.35vw, 57px)/1.1 Georgia, "Times New Roman", serif;
+    letter-spacing: .01em;
     margin: 0 0 12px -.025em;
     white-space: nowrap;
   }
-  .identity h1 span { color: var(--cream); }
+  .identity h1 > span { position: relative; }
+  .identity h1 > span:last-child { color: var(--cream); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .identity h1 > span { --stagger: min(100ms, 360ms / var(--last)); }
+    .identity h1 > span::before, .identity h1 > span::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 1px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .46s cubic-bezier(.4, 0, .2, 1);
+    }
+    .identity h1 > span::after { top: 100%; }
+    .identity h1 > span:hover::before, .identity h1 > span:hover::after {
+      transform: scaleX(1);
+    }
+    .identity h1 span > span {
+      display: inline-block;
+      transition: transform .42s cubic-bezier(.25, .6, .3, 1), color .36s ease;
+      transition-delay: calc((var(--last) - var(--index)) * var(--stagger));
+    }
+    .identity h1 > span:hover > span {
+      transform: rotateY(360deg);
+      transition-delay: calc(var(--index) * var(--stagger));
+      color: var(--primary);
+    }
+  }
   .identity p {
     font-size: clamp(20px, 1.45vw, 24px);
     line-height: 1.42;
@@ -110,7 +75,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     border: 1px solid #ffffff40;
-    background: url("../sections/anzar-laptop.webp") 79% 4px / 210% auto no-repeat, var(--primary);
+    background: url("./anzar-headshot.webp") center / cover no-repeat var(--primary);
   }
 
   /* Independently expandable specialties, drawn on the mobile grid. */
@@ -400,14 +365,6 @@
     }
     .stages .project { view-timeline-name: --work-card; }
   }
-}
-@keyframes star-drift {
-  from { transform: rotate(var(--turn, 1deg)) scale(1.04); }
-  to { transform: rotate(calc(-1 * var(--turn, 1deg))) scale(1.09); }
-}
-@keyframes star-depth {
-  from { translate: 0 var(--depth, 3vh); }
-  to { translate: 0 calc(-1 * var(--depth, 3vh)); }
 }
 @keyframes work-depth { from { object-position: 50% 66%; } to { object-position: 50% 34%; } }
 @keyframes intro-arrive { from { opacity: 0; translate: 0 12px; } }

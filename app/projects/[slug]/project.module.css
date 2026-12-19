@@ -359,6 +359,327 @@
     font-size: 32px;
   }
 }
+@media (width >= 768px) {
+  .page {
+    --gutter: clamp(32px, 5vw, 80px);
+    --inset: max(5vw, (100% - 1120px) / 2);
+    --bar: 68px;
+    color: var(--subtle);
+    background: radial-gradient(ellipse 45% 540px at 75% 190px, var(--wash), transparent);
+  }
+  .content {
+    max-width: none;
+    padding: 0 var(--inset) 32px;
+  }
+  .page + footer .back { display: none; }
+  .navigation {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: var(--bar);
+    padding-inline: var(--inset);
+    border-bottom: var(--rule);
+    background: #14131dda;
+    backdrop-filter: blur(20px);
+    font: 550 14px/1.3 var(--display);
+  }
+  .navigation div, .navigation a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .navigation div { gap: clamp(20px, 3vw, 40px); }
+  .navigation a { padding-block: 12px; }
+  .navigation > a {
+    justify-self: start;
+    color: var(--text);
+  }
+  .navigation > a:last-child { justify-self: end; }
+  .navigation > a:first-child svg { rotate: 180deg; }
+  .navigation a:hover, .navigation a:focus-visible { color: var(--tint); }
+  .page section {
+    scroll-margin-top: var(--bar);
+    padding-block: clamp(44px, 5vw, 72px);
+  }
+  .hero,
+  .overview,
+  .workflow,
+  .demo,
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .hero {
+    min-height: 0;
+    padding-block: clamp(48px, 7vw, 96px);
+  }
+  .hero h1 {
+    font: 680 clamp(36px, 4.6vw, 68px)/1.04 var(--display);
+    letter-spacing: -.045em;
+    margin-block: 18px;
+  }
+  .page h2 {
+    font: 680 clamp(30px, 2.9vw, 44px)/1.1 var(--display);
+    letter-spacing: -.035em;
+  }
+  .page h3 {
+    letter-spacing: -.025em;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    letter-spacing: 1.4px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  .summary,
+  .overview p,
+  .explanation p,
+  .features li {
+    font-size: clamp(16px, 1.3vw, 18px);
+  }
+  .summary {
+    font-size: clamp(17px, 1.55vw, 21px);
+    max-width: 48ch;
+  }
+  .explore {
+    padding: 11px 18px;
+    border-radius: 7px;
+    background: var(--cream);
+    color: var(--canvas);
+    font-size: 15px;
+    gap: 10px;
+  }
+  .explore:hover {
+    background: var(--primary);
+  }
+  .visual, .record, .page .facts {
+    border-radius: 16px;
+  }
+  .visual::after { pointer-events: none; }
+  .zoom {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    padding: 14px;
+    cursor: zoom-in;
+  }
+  .zoom:focus-visible { outline-offset: -4px; }
+  .zoom svg, .preview button {
+    display: grid;
+    place-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    background: #11101bc9;
+    color: white;
+  }
+  .zoom svg { padding: 9px; }
+  .preview {
+    margin: auto;
+    width: min(90vw, 112dvh, 1200px);
+    border-radius: 18px;
+    background: var(--canvas);
+  }
+  .preview::backdrop {
+    background: #080810d9;
+    backdrop-filter: blur(14px);
+  }
+  .preview button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 24px;
+  }
+  :global(html):has(.preview[open]) { overflow: hidden; }
+  .overview { align-items: center; }
+  .overview p { max-width: 60ch; }
+  .overview h2, .features h2 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .overview h2::before, .features h2::before {
+    content: "";
+    width: 4px;
+    height: .85em;
+    background: var(--tint);
+    border-radius: 4px;
+  }
+  .facts {
+    padding: clamp(24px, 3vw, 44px);
+    background: linear-gradient(125deg, var(--wash), transparent), #151519;
+    border: var(--rule);
+  }
+  .facts dd {
+    font-size: 20px;
+  }
+  .chips {
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .chips li {
+    border-radius: 4px;
+    background: #ffffff12;
+    border: 0;
+    font-weight: 540;
+  }
+  .workflow .eyebrow,
+  .workflow h2 {
+    grid-column: 1;
+  }
+  .steps {
+    position: relative;
+    isolation: isolate;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin: 0;
+  }
+  .steps::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 5px auto 5px 5px;
+    width: calc((100% - 22px) / 3);
+    border-radius: 26px;
+    background: var(--tint);
+  }
+  .steps:has(:nth-child(2)[aria-pressed="true"])::before {
+    translate: calc(100% + 6px);
+  }
+  .steps:has(:nth-child(3)[aria-pressed="true"])::before {
+    translate: calc(200% + 12px);
+  }
+  .steps button[aria-pressed="true"] { background: transparent; }
+  .steps button {
+    font-size: clamp(13px, 1.1vw, 15px);
+    gap: 6px;
+  }
+  .demo {
+    grid-column: 1 / -1;
+    margin-top: 40px;
+  }
+  .explanation button {
+    border-bottom: 1px solid currentColor;
+    padding-block: 6px;
+  }
+  .recordHeading,
+  .record dl {
+    font-size: 16px;
+  }
+  .features ul {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0;
+    gap: 0 24px;
+  }
+  .features li {
+    padding-block: 12px;
+    border-bottom: var(--rule);
+  }
+  .next {
+    margin-bottom: 24px;
+    padding: clamp(28px, 4vw, 56px);
+    border: var(--rule);
+    border-radius: 18px;
+    background: linear-gradient(115deg, var(--wash), #15151b);
+  }
+  .next:hover { border-color: var(--tint); }
+  .next svg {
+    width: 60px;
+    height: 60px;
+    padding: 14px;
+    background: var(--wash);
+    border-radius: 50%;
+  }
+}
+
+@keyframes revealArt {
+  from { opacity: 0; transform: translateY(24px) scale(.94); clip-path: inset(0 0 24% round 16px); }
+  to { opacity: 1; transform: none; clip-path: inset(0 round 16px); }
+}
+@keyframes sweep {
+  0% { scale: 0 1; }
+  72% { scale: 1 1; opacity: 1; }
+  100% { scale: 1 1; opacity: 0; }
+}
+@keyframes readProgress {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@media (width >= 768px) and (prefers-reduced-motion: no-preference) {
+  /* Keep anchor targets stationary while their contents enter the viewport. */
+  @supports (animation-timeline: view()) {
+    .page section {
+      animation: none;
+      view-timeline-name: --section;
+    }
+    .page section > * {
+      animation: rise linear both;
+      animation-timeline: --section;
+      animation-range: entry 0% entry 32%;
+    }
+  }
+  .navigation::before, .navigation::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--tint), var(--cream));
+    animation: sweep .95s var(--ease) both;
+  }
+  .navigation::after { display: none; }
+  @supports (animation-timeline: scroll()) {
+    .navigation::after {
+      display: block;
+      animation: readProgress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  .hero > div { animation: none; }
+  .hero > div > * { animation: rise .6s var(--ease) backwards; }
+  .hero h1 { animation-delay: .08s; }
+  .hero .summary { animation-delay: .16s; }
+  .hero .explore { animation-delay: .24s; }
+  .visual { animation: revealArt .78s .1s var(--ease) backwards; }
+  .visual::after { animation-duration: 1.1s; }
+  .visual > img { transition: scale .6s var(--ease); }
+  .visual:has(.zoom:is(:hover, :focus-visible)) > img { scale: 1.045; }
+  .preview[open] { animation: revealArt .35s var(--ease); }
+  .navigation > a:first-child:hover svg { translate: -4px; }
+  .navigation > a:last-child:hover svg { translate: 4px; }
+  .steps::before { transition: translate .36s var(--ease); }
+  .record .enter dl div { animation: rise .34s var(--ease) backwards; }
+  .record dl div:nth-child(2) { animation-delay: .06s; }
+  .record dl div:nth-child(3) { animation-delay: .12s; }
+  .explore, .next {
+    transition: translate .28s var(--ease), background .25s, border-color .25s;
+  }
+  .explore:hover, .next:hover { translate: 0 -3px; }
+  .explore:active, .next:active { translate: 0 0; }
+}
+
+@media (768px <= width <= 950px) {
+  .eyebrow { font-size: 12px; letter-spacing: .6px; }
+  .steps button span { display: none; }
+  .record { padding: 18px; }
+  .recordHeading, .record dl { font-size: 14px; }
+  .features ul { grid-template-columns: 1fr; }
+}
 @media (max-width: 767px) {
   :global(body):has(.page) {
     padding: 8px;

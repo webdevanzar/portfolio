@@ -1,14 +1,11 @@
 export function setupDesktopScroll() {
   const motion = matchMedia("(width >= 768px) and (prefers-reduced-motion: no-preference)");
-  const frame = document.querySelector<HTMLElement>(".frame")!;
   let controller: AbortController | undefined;
   let animation = 0;
-  let idle = 0;
   let target = 0;
   let position = 0;
   let lastTime = 0;
   let preciseUntil = 0;
-  let previousY = window.scrollY;
 
   function stop() {
     cancelAnimationFrame(animation);
@@ -58,31 +55,18 @@ export function setupDesktopScroll() {
     }
   }
 
-  function respond() {
-    const y = window.scrollY;
-    const direction = y > previousY ? "down" : "up";
-    previousY = y;
-    if (frame.dataset.scrolling !== direction) frame.dataset.scrolling = direction;
-    clearTimeout(idle);
-    idle = window.setTimeout(() => delete frame.dataset.scrolling, 100);
-  }
-
   function dispose() {
     controller?.abort();
     stop();
     preciseUntil = 0;
-    clearTimeout(idle);
-    delete frame.dataset.scrolling;
   }
 
   function configure() {
     dispose();
     if (!motion.matches) return;
-    previousY = window.scrollY;
     controller = new AbortController();
     const { signal } = controller;
     window.addEventListener("wheel", wheel, { signal, passive: false });
-    window.addEventListener("scroll", respond, { signal, passive: true });
     for (const type of ["pointerdown", "keydown", "touchstart", "resize", "popstate", "blur"]) {
       window.addEventListener(type, stop, { signal, passive: true });
     }

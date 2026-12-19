@@ -8,6 +8,7 @@ import { fullName } from "@/app/_data/profile";
 import { Icon } from "@/app/_components/Icon";
 import { PortfolioFooter } from "@/app/_components/PortfolioFrame";
 import { Workflow } from "./Workflow";
+import { Preview } from "./Preview";
 import styles from "./project.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -36,6 +37,20 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <main key={project.id} className={styles.page} data-project={project.id}>
+        <nav className={`desktop-only ${styles.navigation}`} aria-label="Project navigation">
+          <Link href={"/#project-" + project.id}>
+            <Icon name="arrow" size={18} /> All projects
+          </Link>
+          <div>
+            <a href="#overview">Overview</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#capabilities">Capabilities</a>
+          </div>
+          <Link href={`/projects/${next.id}`} title={next.title}>
+            Next project <Icon name="arrow" size={18} />
+            <ProjectPending />
+          </Link>
+        </nav>
         <div className={styles.content}>
           <header className={styles.hero}>
             <div>
@@ -50,10 +65,13 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <figure className={styles.visual}>
               <ProjectArt project={project} />
+              <Preview title={project.title}>
+                <ProjectArt project={project} />
+              </Preview>
             </figure>
           </header>
 
-          <section className={styles.overview}>
+          <section id="overview" className={styles.overview}>
             <div>
               <h2>What I built</h2>
               <p>{project.overview}</p>
@@ -77,7 +95,7 @@ export default async function ProjectPage({ params }: Props) {
             <Icon name="arrow" size={18} />
           </Workflow>
 
-          <section className={styles.features}>
+          <section id="capabilities" className={styles.features}>
             <h2>Key capabilities</h2>
             <ul>
               {project.capabilities.map((item) => (

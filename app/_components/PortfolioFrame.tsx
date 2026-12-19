@@ -1,4 +1,5 @@
 ﻿import type { ReactNode } from "react";
+import { Particles } from "../_portfolio/desktop/Particles";
 
 export function PortfolioFrame({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export function PortfolioFrame({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
+      <Particles />
       <div className="project-loader" role="status">Loading project</div>
     </div>
   );

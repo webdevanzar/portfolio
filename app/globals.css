@@ -1,5 +1,6 @@
 @import "tailwindcss/preflight";
 @import "./_components/frame.css";
+@import "./_portfolio/desktop/shell.css";
 
 :root {
   color-scheme: dark;
